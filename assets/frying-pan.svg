@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#fff5df"/>
+      <stop offset="1" stop-color="#f2d5a5"/>
+    </linearGradient>
+    <linearGradient id="pan" x2="0" y2="1">
+      <stop stop-color="#525b63"/>
+      <stop offset="1" stop-color="#202830"/>
+    </linearGradient>
+    <linearGradient id="handle" x2="0" y2="1">
+      <stop stop-color="#a86a3f"/>
+      <stop offset="1" stop-color="#744025"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="360" rx="28" fill="url(#bg)"/>
+  <ellipse cx="327" cy="275" rx="223" ry="25" fill="#795536" opacity=".14"/>
+  <path d="M488 171h177a19 19 0 0 1 0 38H488z" fill="url(#handle)"/>
+  <path d="M508 180h143a9 9 0 0 1 0 18H508z" fill="#d29560" opacity=".55"/>
+  <circle cx="488" cy="190" r="13" fill="#bcc3c5"/>
+  <circle cx="488" cy="190" r="5" fill="#68747a"/>
+  <ellipse cx="300" cy="188" rx="216" ry="109" fill="#151c23"/>
+  <ellipse cx="300" cy="177" rx="202" ry="96" fill="url(#pan)"/>
+  <ellipse cx="300" cy="172" rx="178" ry="76" fill="#6c7478"/>
+  <ellipse cx="300" cy="168" rx="161" ry="61" fill="#343d42"/>
+  <path d="M186 129c52-35 157-45 227-15" fill="none" stroke="#d7dddc" stroke-width="8" stroke-linecap="round" opacity=".52"/>
+  <text x="300" y="325" text-anchor="middle" fill="#6c4a2d" font-family="system-ui,sans-serif" font-size="24" font-weight="800">오늘의 사물 · 프라이팬</text>
+</svg>
