@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f8f5ed"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>삐이 키우기 · v1.0</title><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0758ad"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>삐이 키우기</title><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#f8f5ed;--paper:#fffefa;--ink:#30363b;--muted:#8b9295;--green:#4e8a68;--green2:#dcefe2;--line:#ece7dc;--yellow:#f7df9a;--pink:#f4b9bd;--shadow:0 5px 18px #47371b10}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}button{font:inherit;border:0;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}.app{height:100dvh;height:100vh;max-width:560px;margin:auto;position:relative;background:var(--bg);overflow:hidden;padding-top:env(safe-area-inset-top)}
@@ -69,39 +69,100 @@
 .camera-actions button{min-height:44px}
 .camera-note{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 2px 0}
 @media(max-height:560px){.views{top:calc(88px + env(safe-area-inset-top))}.activity-cards .activity-row{flex-basis:68px}.camera-view{max-height:34dvh}}
+</style><style>
+:root{--bg:#0758ad;--paper:#0e71cc;--ink:#fff;--muted:#d6e9ff;--green:#ffda35;--green2:#145ea9;--line:#043d84;--yellow:#ffda35;--pink:#ff8b9b;--shadow:0 6px 0 #043c82,0 10px 24px #00234b66}
+html,body{background:#064d9c;color:#fff}.app{background:linear-gradient(180deg,#0872c9,#064b99)}
+.header{justify-content:center}.logo{font-size:19px;color:#ffdf36;letter-spacing:0;text-shadow:0 2px 0 #073d86,-1px -1px 0 #073d86,1px -1px 0 #073d86,-1px 1px 0 #073d86,2px 3px 0 #042d68}
+.day{display:none}.energy{width:calc(100% - 28px);text-align:left;background:#0d67b9;color:#fff;border:2px solid #fff;box-shadow:0 3px 0 #043e84;padding:8px 13px}.energy-head{font-size:14px}.energy-num{color:#ffdf36}
+.views{top:calc(96px + env(safe-area-inset-top))}.view-title,.game-title{color:#ffdf36;text-shadow:0 2px 0 #043d84}.view-sub{color:#d8eaff;font-size:12px}
+.view{overflow-y:auto;overscroll-behavior:contain}.home-main{overflow-y:auto;overscroll-behavior:contain}
+.habitat{border:3px solid #ffdc35;background:linear-gradient(#168bdc 0 64%,#39a9ef 64% 69%,#1275c0 69%);box-shadow:0 5px 0 #063d83,0 12px 25px #002c6166}
+.habitat:after{content:''}.sun{background:#ffdf35}.habitat-controls{left:auto;right:9px;align-items:flex-end}.habitat-btn,.habitat-btn.feed,.habitat-controls #statsOpen{background:#ffda35;color:#073d83;border:2px solid #fff;box-shadow:0 3px 0 #063d83;font-size:12px;padding:8px 11px}.habitat-btn:disabled{opacity:1}.pet-wrap{width:118px;height:142px}
+.speech{background:#fff;color:#06458d;border-color:#06458d;box-shadow:3px 3px 0 #ffda35}.speech:after{background:#fff;border-color:#06458d}
+.pet-caption,.pet-name{color:#ffdf36}.pet-level,.meal-status{color:#e4f2ff}.chat-grid button,.decorate-btn{background:#0d68b9;color:#fff;border:2px solid #ffda35;box-shadow:0 3px 0 #043d84;font-size:13px;font-weight:950}
+.bottom-nav{grid-template-columns:repeat(5,1fr);background:#03488f;border-top:2px solid #ffda35}.nav-btn{color:#dcecff;font-size:11px}.nav-btn .ico{display:none}.nav-btn.active{background:#ffda35;color:#063e85}
+.game-list{padding-bottom:8px}.game-card{border:2px solid #ffdf36;box-shadow:0 4px 0 #043c83}.game-card:after{background:linear-gradient(90deg,#003d83e8,#075ca8ad 67%,#075ca800)}.game-card .card-copy{left:16px;right:75px}.game-card b{font-size:18px}.game-card small{font-size:13px}.game-card em{font-size:12px;color:#063d83;background:#ffdf36}
+.back-btn,.primary-btn,.secondary-btn,.activity-row button{border:2px solid #fff;box-shadow:0 3px 0 #033d82;font-size:14px;font-weight:950}.primary-btn{background:#ffda35;color:#063c83}.secondary-btn,.back-btn{background:#0b69b8;color:#fff}.screen-card,.sheet{background:#0c69bc;color:#fff;border:2px solid #ffda35;box-shadow:var(--shadow)}.game-desc,.note,.camera-note,.dex-intro,.evo small{color:#d8eaff;font-size:13px}.tap-btn{border:7px solid #080808!important;box-shadow:inset 0 -12px 0 #b90000,0 9px 0 #080808,0 15px 25px #001c4280!important}
+.puzzle-board{background:#06417e;border-color:#ffda35;overflow:visible}.cell{background:repeating-linear-gradient(45deg,#126bbb,#126bbb 5px,#0b5ca8 5px,#0b5ca8 10px)}.block{border:2px solid #fff;background:linear-gradient(135deg,#ffdf40,#edae18);color:transparent;font-size:0}.block.target{background:linear-gradient(135deg,#ff624f,#d92626);border-color:#fff}.puzzle-exit{right:-55px;top:31%;font-size:18px;color:#ffdf36;white-space:nowrap;text-shadow:0 2px #063d83}
+.activity-row{border:2px solid #ffdc35;background:#0858a2!important}.activity-info{color:#fff}.activity-info b{font-size:15px}.activity-info small{font-size:12px}.activity-row button{background:#ffda35;color:#063d83}
+.rank-card{border-color:#3986c9;color:#fff}.rank-score{color:#ffdc35}.my-rank{background:#0a64b4;border:2px solid #ffdc35}.my-rank span,.my-rank small{color:#fff}.my-rank b{color:#ffdf36}
+.overlay{background:#001b40cc;z-index:80}.sheet{max-height:88dvh}.sheet-head{color:#ffdf36;font-size:19px}.close{background:#ffda35;color:#063d83;border:2px solid #fff;font-weight:1000}.stat-box,.meal-option,.evo,.room-themes button,.decor-items button{background:#075ca8;color:#fff;border:1px solid #8cc9ff}.stat-value{color:#ffdf36}.track{background:#063d83}.fill{background:#ffda35}.toast{background:#ffda35;color:#063d83;border:2px solid #fff;font-size:13px;font-weight:950}
+.meal-option small,.stat-box small{color:#e4f2ff!important}.meal-option.active{background:#087ac9;border-color:#ffdf36}.meal-option.done{opacity:.7}.worm{display:none!important}.dex-legend{background:#075ca8;color:#fff}
+.splash{position:absolute;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#168de4,#06428a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:calc(20px + env(safe-area-inset-top)) 12px calc(26px + env(safe-area-inset-bottom));text-align:center;transition:opacity .35s,visibility .35s}.splash[hidden]{display:none}.splash-title{position:absolute;top:calc(28px + env(safe-area-inset-top));z-index:4;font-size:clamp(38px,11vw,62px);font-weight:1000;line-height:1.05;letter-spacing:-.06em;color:#ffdf36;-webkit-text-stroke:1.5px #06428a;text-shadow:0 5px 0 #063876,2px 7px 0 #002a60}.splash-characters{position:relative;width:min(100%,520px);height:min(67vh,600px);display:flex;align-items:flex-end;justify-content:center;margin-top:45px}.splash-pet{position:absolute;bottom:0;object-fit:contain;filter:drop-shadow(0 10px 0 #04397666)}.splash-pet.center{width:88%;height:100%;z-index:2}.splash-pet.side{width:58%;height:60%;z-index:3;bottom:0}.splash-pet.left{left:-22%;clip-path:inset(0 0 0 35%)}.splash-pet.right{right:-22%;clip-path:inset(0 35% 0 0)}.headband{position:absolute;z-index:4;left:4%;top:29%;width:92%;height:13%;border:5px solid #9c121a;border-left-color:#e62933;border-right-color:#e62933;border-radius:48%;transform:rotate(-11deg);background:linear-gradient(#ff5353,#c91e2a);box-shadow:0 3px 0 #67121a}.side .headband{top:20%;height:16%;left:10%;width:90%}.glasses{position:absolute;z-index:4;left:14%;top:37%;width:72%;height:20%;border:5px solid #152238;border-radius:12px;background:linear-gradient(90deg,#d9f4ff55 46%,transparent 46% 54%,#d9f4ff55 54%);box-shadow:inset 0 0 0 2px #fff9}.side .glasses{top:22%;height:24%}.splash-hint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font-size:16px;font-weight:900;color:#fff;text-shadow:0 2px #003d83;animation:blink 1s steps(2,start) infinite}@keyframes blink{to{opacity:.28}}
+.main-pet{position:absolute;bottom:0;width:84%;height:100%;z-index:2}.main-pet img,.peek-pet img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 0 #04397666)}.peek-pet{position:absolute;bottom:0;width:59%;height:62%;overflow:hidden;z-index:3}.peek-pet.left{left:-20%;clip-path:inset(0 0 40% 32%)}.peek-pet.right{right:-20%;clip-path:inset(0 32% 40% 0)}.peek-pet .headband,.peek-pet .glasses{top:17%;left:31%;width:54%;height:8%;border-width:3px}.peek-pet .headband{border-radius:45%;box-shadow:0 2px 0 #67121a}.peek-pet .glasses{top:36%;left:35%;width:48%;height:15%;border-width:3px;border-radius:12px}
+.energy-info-list{display:grid;gap:12px;padding:4px 0 12px}.energy-info-list p{margin:0;padding:13px;background:#075ca8;border:1px solid #74baff;border-radius:13px;font-size:15px;line-height:1.45;font-weight:800}
+.ad-contact{text-align:center;font-size:11px;font-weight:800;color:#fff;margin-top:10px}
+.ladder-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}.ladder-picks button{min-height:44px;background:#ffda35;color:#063d83;border:2px solid #fff;border-radius:10px;font-size:16px;font-weight:1000}.ladder-picks button.selected{background:#fff;outline:3px solid #ffda35}.ladder-stage{height:min(43vh,350px);min-height:220px;position:relative;margin:7px 0;border:3px solid #ffda35;border-radius:14px;background:#07549b;overflow:hidden}.ladder-stage canvas{width:100%;height:100%;display:block}.ladder-runner{position:absolute;width:37px;height:42px;object-fit:contain;transform:translate(-50%,-55%);display:none;pointer-events:none;filter:drop-shadow(0 2px 2px #001d47)}.ladder-countdown{position:absolute;inset:0;display:grid;place-items:center;background:#002f69bd;color:#ffdf36;font-size:44px;font-weight:1000;text-shadow:0 4px #073d83;opacity:0;pointer-events:none}.ladder-countdown.show{opacity:1}.ladder-start{width:100%;font-size:20px;min-height:52px}
+.result-sheet{display:flex;flex-direction:column;align-items:center;text-align:center}.result-pet-wrap{position:relative;width:min(74vw,340px);height:min(42vh,340px);margin:0 auto 10px}.result-pet{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 0 #04387666)}.result-pet-wrap .headband,.result-pet-wrap .glasses{top:22%}.result-title{font-size:clamp(38px,11vw,56px);font-weight:1000;color:#ffdf36;text-shadow:0 3px #063d83;margin:0 0 8px}.result-copy{font-size:16px;font-weight:850;line-height:1.5;margin:0 0 13px}.result-stat{font-size:17px;font-weight:1000;color:#ffdf36;margin-bottom:16px}.result-ok{width:100%;min-height:50px;font-size:18px}
+.activity-count{display:block;color:#ffdf36;font-size:12px;font-weight:1000;margin-top:5px}.rank-avatar{display:none}.energy{appearance:none;-webkit-appearance:none}.chat-grid{grid-template-columns:1fr}.chat-grid button{width:100%;height:44px}.puzzle-level-label{color:#ffdf36;font-size:13px}.peek-pet.left .headband{left:18%;top:20%;width:35%;height:8%;transform:rotate(-12deg)}.peek-pet.right .glasses{left:38%;top:30%;width:32%;height:11%;border-width:3px;border-radius:10px}.result-pet-wrap .headband{left:28%;top:26%;width:44%;height:8%}.result-pet-wrap .glasses{left:27%;top:35%;width:46%;height:14%;border-width:3px}.ladder-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(70%,220px);min-height:60px;font-size:20px}.ladder-countdown{display:flex;flex-direction:column;gap:4px}.ladder-countdown img{width:min(38vw,150px);height:min(25vh,150px);object-fit:contain}.ladder-countdown b{font-size:clamp(24px,8vw,40px);color:#ffdf36}.pet-wrap{left:50%;transform:translateX(-50%);animation:none}.home-main{overflow-y:auto}.room-decor{display:none!important}.worm{width:26px;height:12px;font-size:0;border:2px solid #76421f;border-radius:50%;background:linear-gradient(180deg,#f8b457,#b76c2b);box-shadow:0 2px 2px #001c4299;display:none!important}.habitat.eating .worm{display:block!important}
+.battle-view{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;height:100%}.battle-worker{position:relative;width:min(65vw,270px);height:min(42vh,290px)}.battle-worker img{width:100%;height:100%;object-fit:contain}.hardhat{position:absolute;top:10%;left:30%;width:42%;height:18%;border-radius:50% 50% 14% 14%;background:#ffda35;border:4px solid #073d83;box-shadow:0 3px #fff}.battle-title{font-size:28px;color:#ffdf36;font-weight:1000;text-shadow:0 3px #063d83}.battle-sub{font-size:18px;font-weight:850}
+.game-counter{position:absolute;right:12px;top:12px;background:#ffda35;color:#063d83;border:2px solid #fff;border-radius:15px;padding:4px 9px;font-size:13px;font-weight:1000}
+.game-intro{position:absolute;inset:0;z-index:75;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle,#168de4,#06428a 78%);color:#ffdf36;font-size:clamp(48px,15vw,86px);font-weight:1000;text-shadow:0 5px #063876;animation:introPop .2s ease-out}.game-intro img{width:min(78vw,390px);height:54vh;object-fit:contain;filter:drop-shadow(0 8px 0 #04387666)}.game-intro .headband,.game-intro .glasses{top:26%;width:40%;left:30%;height:8%}.game-intro small{font-size:clamp(24px,8vw,42px);color:#fff}@keyframes introPop{from{transform:scale(.88);opacity:.5}to{transform:scale(1);opacity:1}}
+.tap-impact{animation:tapImpact .12s ease-out}@keyframes tapImpact{50%{transform:scale(.94);filter:brightness(1.35)}}
+.chat-grid button{height:48px;font-size:14px}.game-screen .screen-card{overflow-y:auto}
+@media(max-height:650px){.splash-title{top:18px}.splash-characters{height:58vh;margin-top:42px}.splash-hint{bottom:12px}.habitat{height:28vh;min-height:160px}.pet-wrap{width:90px;height:108px}.ladder-stage{min-height:190px;height:34vh}.result-pet-wrap{height:30vh}}
+</style><style>
+#habitat.theme-grass,#habitat.theme-apt,#habitat.theme-boxing,#habitat.theme-basement{background:linear-gradient(#168bdc 0 67%,#0a62b1 67% 100%)}.peek-pet.right .glasses{left:36%;width:24%}.splash-hint{background:transparent;padding:0}.walk-row .activity-image{object-position:center 74%}.moon-row .activity-image{object-position:center 22%}
+</style>
+<style>
+body,button{font-family:"Arial Rounded MT Bold","Trebuchet MS","Malgun Gothic",sans-serif}
+.splash{background:#0758ad;padding:0}.splash-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}.splash-title,.splash-characters{display:none}.splash-hint{z-index:4;bottom:calc(30px + env(safe-area-inset-bottom));font-size:clamp(17px,5vw,22px);font-weight:1000;color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111;animation:blink 1s steps(2,start) infinite}
+.energy-num{display:flex;align-items:center;gap:4px}.energy-bolt{color:#ffdf36;font-size:21px;line-height:1;text-shadow:0 0 8px #fff18a}
+.energy-info-list p{display:flex;gap:8px;align-items:flex-start}.energy-info-list p b{color:#ffdf36;flex:none}.energy-ad-reward{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px;border:2px solid #fff;border-radius:13px;background:#ffda35;color:#fff;font-size:14px;font-weight:1000;text-align:left;text-shadow:0 1px 2px #8d5b00;box-shadow:0 4px 0 #8e6810}.energy-ad-count{flex:none;color:#063d83;background:#fff;border-radius:9px;padding:5px 8px;text-shadow:none}.energy-ad-reward:disabled{opacity:.55}
+.energy-bolt-fly{position:fixed;z-index:120;font-size:38px;line-height:1;color:#ffdf36;text-shadow:0 0 8px #fff,0 0 18px #ffbd00;pointer-events:none;animation:energyBoltFly .58s cubic-bezier(.45,.02,.72,.96) forwards}@keyframes energyBoltFly{0%{transform:translate(0,0) scale(.5) rotate(-25deg);opacity:0}15%{opacity:1}72%{transform:translate(calc(var(--bolt-x)*.82),calc(var(--bolt-y)*.82)) scale(1.45) rotate(25deg);opacity:1}100%{transform:translate(var(--bolt-x),var(--bolt-y)) scale(.25) rotate(45deg);opacity:0}}.energy.impact{animation:energyImpact .32s ease-out}@keyframes energyImpact{35%{filter:brightness(1.8);transform:scale(1.035)}100%{filter:none;transform:none}}
+.nav-btn{position:relative;font-size:14px;font-weight:1000;letter-spacing:.01em}.nav-btn:not(:last-child):after{content:"";position:absolute;right:0;top:20%;height:60%;width:1px;background:#ffffffa8}.nav-btn.active{box-shadow:inset 0 0 0 2px #fff}
+.habitat{background:linear-gradient(#bde9fb 0 61%,#d8edbd 61% 68%,#81bc68 68% 100%);box-shadow:0 5px 0 #063d83,0 12px 25px #002c6166}#habitat.theme-grass,#habitat.theme-apt,#habitat.theme-boxing,#habitat.theme-basement{background:linear-gradient(#bde9fb 0 61%,#d8edbd 61% 68%,#81bc68 68% 100%)}.habitat:before{content:"";width:64px;height:38px;top:18px;left:54px;border-radius:50%;background:#fff;box-shadow:23px 4px 0 -4px #fff,-20px 8px 0 -8px #fff;opacity:.85}.sun{right:25px;top:22px;width:42px;height:42px;box-shadow:0 0 0 7px #fff5c055,0 0 0 15px #fff3c033}.sun:before{content:"~";position:absolute;left:50%;top:-21px;transform:translateX(-50%);font-size:25px;font-weight:1000;color:#ffdf36;text-shadow:0 1px #db9f00}.sun:after{content:"~   ~";position:absolute;left:-15px;right:-15px;top:12px;display:flex;justify-content:space-between;font-size:19px;font-weight:1000;color:#ffdf36;text-shadow:0 1px #db9f00}.tree{position:absolute;z-index:2;left:11px;bottom:18px;width:58px;height:104px;pointer-events:none}.tree:before{content:"";position:absolute;left:24px;bottom:0;width:13px;height:47px;border-radius:5px;background:#8b552e;box-shadow:inset 3px 0 #b97a45}.tree:after{content:"";position:absolute;left:1px;top:3px;width:54px;height:67px;border-radius:48% 48% 44% 44%;background:#29844a;box-shadow:-12px 18px 0 -4px #389753,13px 20px 0 -4px #267e44,inset -5px -5px #176e3c}
+.pet-wrap{animation:petRoam 9s ease-in-out infinite alternate}.speech{background:#ffda35;color:#fff;border-color:#fff;text-shadow:0 1px 2px #8d5b00;box-shadow:3px 3px 0 #073d83}.speech:after{background:#ffda35;border-color:#fff}@keyframes petRoam{0%{left:20%;transform:translateX(-50%)}100%{left:82%;transform:translateX(-50%)}}
+#feedOpen,#statsOpen{opacity:.75}.chat-grid button{background:#ffda35;color:#fff;border:2px solid #fff;text-shadow:0 1px 2px #8d5b00;box-shadow:0 4px 0 #8e6810;font-weight:1000}
+.activity-row[role=button]{cursor:pointer}.activity-row[role=button]:focus-visible{outline:3px solid #fff;outline-offset:2px}.activity-count{flex:none;min-width:76px;text-align:center;background:#ffda35;border:2px solid #fff;border-radius:12px;padding:8px 6px;color:#063d83;font-size:13px}
+.walk-row .activity-image{object-position:center 50%}.moon-row .activity-image{object-position:center center}
+.tap-btn{position:relative;overflow:visible}.tap-count{position:absolute;left:0;right:0;top:13%;font-size:clamp(25px,8vw,40px);font-weight:1000;color:#fff;text-shadow:0 3px 0 #111,2px 2px 0 #111,-2px -2px 0 #111;pointer-events:none}.tap-ready{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.tap-btn.tap-impact{animation:tapImpact .22s ease-out}.tap-btn.tap-impact:before,.tap-btn.tap-impact:after{content:"";position:absolute;inset:-18px;border:5px solid #fff;box-shadow:0 0 22px 8px #fff176; border-radius:50%;pointer-events:none;animation:tapFlash .3s ease-out forwards}.tap-btn.tap-impact:after{inset:-31px;border-color:#ffdf36;animation-delay:.04s}@keyframes tapImpact{0%,100%{transform:scale(1);filter:brightness(1)}30%{transform:scale(.92);filter:brightness(2.4) saturate(1.7);box-shadow:0 0 36px 16px #fff37a,inset 0 -12px 0 #b90000,0 9px 0 #080808}65%{transform:scale(1.04);filter:brightness(1.7)}}@keyframes tapFlash{0%{transform:scale(.65);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.puzzle-board{background:#fff;border-color:#ffda35;overflow:visible}.cell{background:#fff;border-radius:2px}.puzzle-exit{right:-49px;top:0;width:42px;height:48px;display:grid;place-items:center;background:#fff;border:3px solid #ffda35;border-radius:11px;color:#0758ad;font-size:32px;line-height:1;font-weight:1000;text-shadow:none;white-space:nowrap;box-shadow:0 3px 0 #063d83;transform:translateY(-50%)}
+.game-intro{inset:0;background:transparent;color:#fff;text-shadow:2px 2px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111;pointer-events:none;animation:introPop .2s ease-out}.game-intro img{width:min(72vw,390px);height:52vh;object-fit:contain;filter:drop-shadow(0 6px 7px #001c4277)}.game-intro .headband,.game-intro .glasses{display:none}.game-intro small{position:absolute;top:calc(50% - 30vh);font-size:clamp(32px,10vw,54px);color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px #111,-2px -2px #111,2px -2px #111,-2px 2px #111}
+.result-overlay{padding:0;align-items:center;background:transparent;pointer-events:none}.result-overlay .result-sheet{position:relative;width:min(94vw,540px);max-width:540px;max-height:none;overflow:visible;padding:0 12px;background:transparent;border:0;box-shadow:none;pointer-events:auto}.result-pet-wrap{width:min(76vw,350px);height:min(42vh,350px);margin:0 auto 5px}.result-pet-wrap .result-title{position:absolute;z-index:3;top:-1.6em;left:0;right:0;font-size:clamp(42px,12vw,62px);margin:0}.result-copy{margin:0 0 5px;text-shadow:0 2px 3px #003d83}.result-stat{margin-bottom:8px}.result-ok{width:min(82vw,360px)}
+.ladder-countdown{background:transparent}.ladder-countdown img{width:min(68vw,300px);height:min(48vh,380px);object-fit:contain;filter:drop-shadow(0 6px 7px #001c4277)}.ladder-countdown b{position:absolute;top:calc(50% - 30vh);font-size:clamp(34px,10vw,56px);color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px #111,-2px -2px #111,2px -2px #111,-2px 2px #111}.ladder-runner{width:48px;height:52px;filter:drop-shadow(0 2px 2px #001d47)}
+#view-battle{background:#fff;color:#06458d;border-radius:18px}.battle-title{color:#0758ad;text-shadow:none}.battle-sub{color:#06458d}.battle-view>div:last-child{color:#06458d}.hardhat{display:none}
+.energy-ad-reward,.chat-grid button,.activity-count,.tap-ready,.tap-count{font-family:"Arial Rounded MT Bold","Trebuchet MS","Malgun Gothic",sans-serif}
+@media(max-height:650px){.splash-hint{bottom:14px}.result-pet-wrap{height:34vh}.result-copy{font-size:14px}.result-stat{font-size:15px}}
+@media(max-width:420px){.puzzle-board{width:calc(78vw - 16px);left:-16px}.puzzle-exit{right:-34px;width:32px;height:42px;font-size:26px}}
+@media(max-width:340px){.puzzle-exit{right:-32px;width:30px;font-size:24px}}
 </style></head>
 <body><main class="app">
-<header class="header"><div class="logo">✦ LITTLE EVOLUTION</div><div class="day" id="dayLabel">DAY 01</div></header>
-<section class="energy"><div class="energy-head"><span>오늘의 에너지</span><span class="energy-num">⚡ <b id="energyValue">10</b>/10</span></div></section>
+<section class="splash" id="splash" aria-label="삐이 키우기 시작 화면"><img class="splash-cover" src="image%20file/Start.png" alt="삐이 키우기 시작 화면"><button class="splash-hint" id="splashStart">화면을 터치해주세요</button></section>
+<header class="header"><div class="logo">삐이 키우기</div><span class="day" id="dayLabel" hidden></span></header>
+<button class="energy" id="energyInfo" type="button"><div class="energy-head"><span>오늘의 에너지</span><span class="energy-num"><span class="energy-bolt" aria-hidden="true">⚡</span><b id="energyValue">10</b>/10</span></div></button>
 <div class="views">
-<section class="view active" id="view-home"><div class="home-main"><div class="habitat" id="habitat"><div class="sun"></div><div class="room-decor" id="roomDecor"></div><div class="habitat-controls"><button class="habitat-btn feed" id="feedOpen" disabled>🪱 먹이주기</button><button class="habitat-btn" id="statsOpen">📊 능력치 확인</button></div><div class="pet-wrap" id="petWrap"><div class="speech" id="speech">안녕! 나는 삐이야!</div><img class="pet-sprite" id="petSprite" src="assets/stage1-egg.png" alt="삐이"></div><div class="worm" id="worm">🪱</div></div><div class="pet-caption"><div class="pet-name">삐이</div><div class="pet-level" id="levelLabel">LEVEL 1 · 알에서 깨어나는 중</div></div><div class="meal-status" id="mealStatus">다음 식사 시간을 확인하고 있어요.</div><div class="chat-grid"><button data-chat="play">🎾 같이 놀자!</button><button data-chat="praise">💛 칭찬해주기</button><button data-chat="talk">💬 이야기하기</button><button data-chat="rest">💤 쉬어갈까?</button></div><button class="decorate-btn" id="roomOpen">🪴 방 꾸미기</button></div></section>
-<section class="view" id="view-games"><div class="view-title">미니게임</div><div class="view-sub">게임 활동은 에너지 1개를 소비합니다 · 능력치별 하루 3회</div><div class="game-list" id="gameList">
-<button class="game-card tap-card" data-game="tap"><img class="card-image" src="assets/tap-speed.webp" alt="빨간 터치 버튼"><span class="card-copy"><b>터치 스피드</b><small>20초 동안 빠르게 터치!</small></span><em>힘</em></button>
-<button class="game-card puzzle-card" data-game="puzzle"><img class="card-image" src="assets/block-puzzle.webp" alt="나무 블록 탈출 퍼즐"><span class="card-copy"><b>블록 탈출 퍼즐</b><small>빨간 블록을 EXIT로 이동!</small></span><em>지능</em></button>
-<button class="game-card ad-card" data-game="ad"><span class="ad-word">광고</span><span class="card-copy"><b>응원하기</b><small>광고로 삐이의 성장을 응원해요</small></span><em>센스</em></button>
-<button class="game-card luck-card" data-game="luck"><img class="card-image" src="assets/luck-race.webp" alt="네 개의 공이 달리는 핀볼 레이스"><span class="card-copy"><b>행운 레이스</b><small>시작을 누르면 공들이 자동으로 출발!</small></span><em>운</em></button></div>
-<div class="game-screen" id="game-tap"><button class="back-btn" data-gameback>← 게임 목록</button><div class="screen-card"><div class="game-title">⚡ 빠른 터치</div><div class="game-desc">20초 동안 버튼을 빠르게 터치하세요. 150회 이상이면 힘 성장 보상 (현재 성장속도 3배)</div><div class="tap-meta"><span>터치 <b id="tapCount">0</b>회</span><span>남은 시간 <b id="tapTime">20.0</b>초</span></div><button class="tap-btn" id="tapButton" disabled>준비를 눌러 시작!</button><div class="button-row"><button class="primary-btn" id="tapStart">시작하기 · 에너지 1</button></div></div></div>
-<div class="game-screen" id="game-puzzle"><button class="back-btn" data-gameback>← 게임 목록</button><div class="screen-card"><div class="game-title">🧩 블록 탈출 퍼즐</div><div class="game-desc">중상 난이도 Rush Hour 퍼즐입니다. 차량을 같은 방향으로 밀어 빨간 차량의 출구를 확보하세요. 차량을 드래그하거나 방향 버튼을 사용하세요.</div><div class="puzzle-board" id="puzzleBoard"></div><div class="puzzle-level-label" id="puzzleLevelLabel">LEVEL 1 · 중상 난이도</div><div class="puzzle-block-controls" id="puzzleControls"></div><div class="button-row"><button class="primary-btn" id="puzzleStart">퍼즐 시작 · 에너지 1</button><button class="secondary-btn" id="puzzleReset">다시 배치</button><button class="secondary-btn" id="puzzleNext">다음 퍼즐</button></div></div></div>
-<div class="game-screen" id="game-ad"><button class="back-btn" data-gameback>← 게임 목록</button><div class="screen-card ad-screen"><div class="ad-word-large">광고</div><div class="game-desc">응원하기 · 센스 능력치</div><button class="primary-btn" style="width:100%" id="adWatch">응원하기</button></div></div>
-<div class="game-screen" id="game-luck"><button class="back-btn" data-gameback>← 게임 목록</button><div class="screen-card race-screen"><div class="game-title">행운 레이스 · 마블 룰렛</div><div class="game-desc">삐이와 참가자들이 핀볼 장애물을 통과합니다. 시작을 누르면 자동으로 결승까지 달려요.</div><div class="roulette-stage"><canvas id="rouletteCanvas" aria-label="마블 룰렛 레이스"></canvas><div class="roulette-start-overlay" id="rouletteReady">START를 눌러 출발하세요!</div></div><div class="race-result" id="raceResult">오늘의 행운은 누구에게?</div><button class="primary-btn" style="width:100%" id="raceStart">START · 에너지 1</button></div></div>
+<section class="view active" id="view-home"><div class="home-main"><div class="habitat" id="habitat"><div class="sun"></div><div class="tree" aria-hidden="true"></div><div class="room-decor" id="roomDecor"></div><div class="habitat-controls"><button class="habitat-btn feed" id="feedOpen">먹이주기</button><button class="habitat-btn" id="statsOpen">능력치 확인</button></div><div class="pet-wrap" id="petWrap"><div class="speech" id="speech">안녕! 나는 삐이야!</div><img class="pet-sprite" id="petSprite" src="assets/stage1-egg.png" alt="삐이"></div><div class="worm" id="worm"></div></div><div class="pet-caption"><div class="pet-name">삐이</div><div class="pet-level" id="levelLabel">LEVEL 1 · 알에서 깨어나는 중</div></div><div class="meal-status" id="mealStatus">다음 식사 시간을 확인하고 있어요.</div><div class="chat-grid"><button data-chat="play">같이 놀자</button><button data-chat="praise">칭찬해주기</button><button data-chat="talk">이야기하기</button><button data-chat="rest">쉬어가기</button></div><button class="decorate-btn" id="roomOpen" hidden>방 꾸미기</button></div></section>
+<section class="view" id="view-games"><div class="view-title">GAME</div><div class="view-sub">게임은 1회당 에너지 1을 사용합니다 · 같은 게임 하루 3회</div><div class="game-list" id="gameList">
+<button class="game-card tap-card" data-game="tap"><img class="card-image" src="assets/tap-speed.webp" alt=""><span class="card-copy"><b>빠른 터치</b><small>20초 안에 150회를 달성하세요</small></span><em>힘 <span data-uses="힘">0/3</span></em></button>
+<button class="game-card puzzle-card" data-game="puzzle"><img class="card-image" src="assets/block-puzzle.webp" alt=""><span class="card-copy"><b>블록 탈출 퍼즐</b><small>빨간 블록을 출구까지 이동</small></span><em>지능 <span data-uses="지능">0/3</span></em></button>
+<button class="game-card ad-card" data-game="ad"><span class="ad-word">광고</span><span class="card-copy"><b>응원하기</b><small>광고를 보고 삐이의 성장을 응원</small></span><em>센스 <span data-uses="센스">0/3</span></em></button>
+<button class="game-card luck-card" data-game="luck"><img class="card-image" src="assets/luck-race.webp" alt=""><span class="card-copy"><b>행운 레이스</b><small>5개 자리 중 하나를 골라 사다리 타기</small></span><em>운 <span data-uses="운">0/3</span></em></button></div>
+<div class="game-screen" id="game-tap"><button class="back-btn" data-gameback>← 뒤로</button><div class="screen-card"><div class="game-title">빠른 터치</div><div class="game-desc">20초 동안 빠르게 터치하세요. 150회 이상이면 힘이 0.05 성장합니다.</div><div class="tap-meta"><span>남은 시간 <b id="tapTime">20.0</b>초</span></div><button class="tap-btn" id="tapButton" disabled><span class="tap-count" id="tapCount">0</span><span class="tap-ready" id="tapReady">READY!</span></button><div class="button-row"><button class="primary-btn" id="tapStart">시작 · 에너지 1</button></div></div></div>
+<div class="game-screen" id="game-puzzle"><button class="back-btn" data-gameback>← 뒤로</button><div class="screen-card"><div class="game-title">블록 탈출 퍼즐</div><div class="game-desc">블록을 밀어 빨간 블록을 오른쪽 출구로 빼내세요.</div><div class="puzzle-board" id="puzzleBoard"></div><div class="puzzle-level-label" id="puzzleLevelLabel">퍼즐 1 · 중상 난이도</div><div class="puzzle-block-controls" id="puzzleControls" hidden></div><div class="button-row"><button class="primary-btn" id="puzzleStart">시작 · 에너지 1</button><button class="secondary-btn" id="puzzleGiveUp" disabled>포기</button><button id="puzzleReset" hidden></button><button id="puzzleNext" hidden></button></div></div></div>
+<div class="game-screen" id="game-ad"><button class="back-btn" data-gameback>← 뒤로</button><div class="screen-card ad-screen"><div class="ad-word-large">광고</div><div class="game-desc">응원하기 · 센스 능력치</div><button class="primary-btn" style="width:100%" id="adWatch">응원하기</button><div class="ad-contact">문의 : hkdokko@hanmail.net</div></div></div>
+<div class="game-screen" id="game-luck"><button class="back-btn" data-gameback>← 뒤로</button><div class="screen-card race-screen"><div class="game-title">행운 레이스 · 사다리 타기</div><div class="game-desc">5자리 중 하나를 고르고 START를 누르세요. 하나는 야르, 네 자리는 꽝입니다.</div><div class="ladder-picks" id="ladderPicks"></div><div class="ladder-stage" id="ladderStage"><canvas id="ladderCanvas" aria-label="무작위 사다리 경로"></canvas><img id="ladderRunner" class="ladder-runner" src="assets/red-b.png" alt="삐이"><button class="primary-btn ladder-start" id="raceStart" disabled>START · 에너지 1</button><div id="ladderCountdown" class="ladder-countdown"></div></div><div class="race-result" id="raceResult">자리를 선택해 주세요.</div></div></div>
 </section>
-<section class="view" id="view-real"><div class="view-title">현실 활동</div><div class="view-sub">실생활 활동은 에너지를 소비하지 않습니다 · 활동별 하루 1회</div><div class="activity-list activity-cards"><div class="activity-row walk-row"><img class="activity-image" src="assets/walk-art.svg" alt="걷기 운동 일러스트"><div class="activity-info"><b>30분 걷기</b><small>건강 앱/네이티브 걸음 수 연동이 필요합니다.</small></div><button data-real="walk">연동 필요</button></div><div class="activity-row quiz-row"><img class="activity-image" src="assets/quiz-art.svg" alt="상식 퀴즈 일러스트"><div class="activity-info"><b>상식 퀴즈</b><small><span class="stat-chip">지능</span> 5문제 중 4개 이상 정답</small></div><button data-real="quiz">도전</button></div><div class="activity-row object-row"><img class="activity-image" src="assets/object-art.svg" alt="물음표가 있는 사물 촬영 일러스트"><div class="activity-info"><b>오늘의 사물 촬영</b><small><span class="stat-chip">센스</span> 오늘의 사물: 프라이팬</small></div><button data-real="object">촬영</button></div><div class="activity-row moon-row"><img class="activity-image" src="assets/moon-art.svg" alt="밤하늘의 보름달"><div class="activity-info"><b>보름달 촬영</b><small><span class="stat-chip">운</span> 보름달을 카메라로 촬영</small></div><button data-real="moon">촬영</button></div></div></section>
-<section class="view" id="view-rank"><div class="view-title">현재 랭킹</div><div class="view-sub">내 순위와 상위 플레이어 20명</div><div class="my-rank"><span>🐥 내 랭킹</span><b id="myRank">#21</b><small>삐이 · LV. 1</small></div><div class="rank-scroll"><div class="screen-card" id="rankList" style="padding:8px 12px"></div></div></section>
+<section class="view" id="view-real"><div class="view-title">ACTIVITY</div><div class="view-sub">현실 활동은 에너지 없이 각 1회 참여할 수 있습니다</div><div class="activity-list activity-cards"><div class="activity-row walk-row" role="button" tabindex="0" data-real="walk"><img class="activity-image" src="assets/activity-walk.jpg" alt="선글라스를 쓰고 달리는 여성"><div class="activity-info"><b>30분 걷기</b><small>건강 앱/네이티브 걸음 수 연동이 필요합니다.</small></div><span class="activity-count" data-stat="힘">힘 0/1</span></div><div class="activity-row quiz-row" role="button" tabindex="0" data-real="quiz"><img class="activity-image" src="assets/activity-quiz.jpg" alt="공책에 글을 쓰는 펜"><div class="activity-info"><b>상식 퀴즈</b><small>지능 · 5문제 중 4개 이상 정답</small></div><span class="activity-count" data-stat="지능">지능 0/1</span></div><div class="activity-row object-row" role="button" tabindex="0" data-real="object"><img class="activity-image" src="assets/activity-object.jpg" alt="주방과 조리 기구"><div class="activity-info"><b>오늘의 사물 촬영</b><small>센스 · 오늘의 사물: 프라이팬</small></div><span class="activity-count" data-stat="센스">센스 0/1</span></div><div class="activity-row moon-row" role="button" tabindex="0" data-real="moon"><img class="activity-image" src="assets/activity-moon.jpg" alt="보름달이 화면 중앙에 있는 밤하늘"><div class="activity-info"><b>보름달 촬영</b><small>운 · 보름달을 카메라로 촬영</small></div><span class="activity-count" data-stat="운">운 0/1</span></div></div></section>
+<section class="view" id="view-battle"><div class="battle-view"><div class="battle-worker"><img src="assets/red-b.png" alt="공사 중인 삐이"></div><div class="battle-title">BATTLE</div><div class="battle-sub">공사 중입니다</div><div>새로운 전투를 준비하고 있어요</div></div></section>
+<section class="view" id="view-rank"><div class="view-title">RANK</div><div class="view-sub">내 순위와 상위 플레이어 20명</div><div class="my-rank"><span>내 랭킹</span><b id="myRank">#21</b><small>삐이 · LV. 1</small></div><div class="rank-scroll"><div class="screen-card" id="rankList" style="padding:8px 12px"></div></div></section>
 </div>
-<nav class="bottom-nav"><button class="nav-btn active" data-view="home"><span class="ico">🏡</span>홈</button><button class="nav-btn" data-view="games"><span class="ico">🎮</span>미니게임</button><button class="nav-btn" data-view="real"><span class="ico">👟</span>현실활동</button><button class="nav-btn" data-view="rank"><span class="ico">🏆</span>랭킹</button></nav>
-<div class="overlay" id="statsModal"><div class="sheet"><div class="sheet-head"><span>📊 삐이의 능력치</span><button class="close" data-close="statsModal">×</button></div><div class="stat-grid" id="statGrid"></div><div class="evo"><div class="evo-head"><span id="evoTitle">다음 진화까지</span><span id="evoCount">0.00 / 10</span></div><div class="track"><div class="fill" id="evoFill" style="width:0%"></div></div><small id="evoHint">능력치 총합 10이 되면 다음 단계로 진화합니다.</small></div><button class="primary-btn dex-open" id="dexOpen">📖 진화 도감 확인하기</button></div></div><div class="overlay" id="dexModal"><div class="sheet dex-sheet"><div class="sheet-head"><span>📖 삐이 진화 도감</span><button class="close" data-close="dexModal">×</button></div><p class="dex-intro">알에서 시작해 어떤 모습으로 진화했는지 확인해 보세요. 아직 만나지 못한 모습은 물음표로 표시됩니다.</p><div id="dexTree" class="dex-tree"></div><div class="dex-legend">🖼️ 발견한 캐릭터　　❔ 아직 발견하지 못한 캐릭터</div></div></div>
-<div class="overlay" id="mealModal"><div class="sheet"><div class="sheet-head"><span>🍚 삐이 밥 주기</span><button class="close" data-close="mealModal">×</button></div><div class="meal-options" id="mealOptions"></div><div class="note">정해진 시간에만 먹이를 줄 수 있어요. 식사는 에너지를 소비하지 않습니다.</div></div></div>
-<div class="overlay" id="roomModal"><div class="sheet"><div class="sheet-head"><span>🪴 나만의 방 꾸미기</span><button class="close" data-close="roomModal">×</button></div><b class="room-label">1. 방 컨셉</b><div class="room-themes"><button data-theme="grass">🌿 풀밭</button><button data-theme="apt">🏢 아파트</button><button data-theme="boxing">🥊 복싱 링</button><button data-theme="basement">🕯️ 지하실</button></div><b class="room-label">2. 꾸미기 아이템</b><div class="decor-items"><button data-decor="💡">💡 전등</button><button data-decor="🌷">🌷 꽃</button><button data-decor="🦋">🦋 나비</button><button data-decor="📺">📺 TV</button><button data-decor="🥊">🥊 샌드백</button><button data-decor="🪑">🪑 책상</button></div><div class="room-selected" id="roomSelected">선택한 아이템이 없습니다.</div><button class="primary-btn room-save" id="roomSave">저장하고 적용하기</button></div></div>
+<nav class="bottom-nav"><button class="nav-btn active" data-view="home">HOME</button><button class="nav-btn" data-view="games">GAME</button><button class="nav-btn" data-view="real">ACTIVITY</button><button class="nav-btn" data-view="battle">BATTLE</button><button class="nav-btn" data-view="rank">RANK</button></nav>
+<div class="overlay" id="statsModal"><div class="sheet"><div class="sheet-head"><span>삐이의 능력치</span><button class="close" data-close="statsModal">×</button></div><div class="stat-grid" id="statGrid"></div><div class="evo"><div class="evo-head"><span id="evoTitle">다음 진화까지</span><span id="evoCount">0.00 / 10</span></div><div class="track"><div class="fill" id="evoFill" style="width:0%"></div></div><small id="evoHint">능력치 총합 10이 되면 다음 단계로 진화합니다.</small></div><button class="primary-btn dex-open" id="dexOpen">진화 도감 확인</button></div></div><div class="overlay" id="dexModal"><div class="sheet dex-sheet"><div class="sheet-head"><span>삐이 진화 도감</span><button class="close" data-close="dexModal">×</button></div><p class="dex-intro">알에서 시작해 어떤 모습으로 진화했는지 확인해 보세요. 아직 만나지 못한 모습은 물음표로 표시됩니다.</p><div id="dexTree" class="dex-tree"></div><div class="dex-legend">발견한 캐릭터 · 미발견 캐릭터</div></div></div>
+<div class="overlay" id="mealModal"><div class="sheet"><div class="sheet-head"><span>삐이 먹이주기</span><button class="close" data-close="mealModal">×</button></div><div class="meal-options" id="mealOptions"></div><div class="note">먹이를 주는 데에는 에너지가 들지 않습니다.</div></div></div>
+<div class="overlay" id="energyModal"><div class="sheet"><div class="sheet-head"><span>오늘의 에너지 안내</span><button class="close" data-close="energyModal">×</button></div><div class="energy-info-list"><p><b>1.</b><span>먹이를 주는 건 에너지가 소비되지 않아요.</span></p><p><b>2.</b><span>GAME은 1회당 에너지 1이 소비되며, 같은 게임은 하루 세 번까지 가능해요.</span></p><p><b>3.</b><span>ACTIVITY는 에너지 소비 없이 각각 하루 한 번 참여할 수 있어요.</span></p><p><b>4.</b><span>BATTLE은 에너지 소비 없이 하루 다섯 번까지 참여할 수 있어요.</span></p><button class="energy-ad-reward" id="energyAdReward" type="button"><span>5. 광고를 눌러 에너지 1 얻기</span><b class="energy-ad-count" id="energyAdCount">(0/3)</b></button></div></div></div>
+<div class="overlay result-overlay" id="resultModal"><div class="sheet result-sheet"><div class="result-pet-wrap"><img class="result-pet" id="resultPet" src="assets/red-b.png" alt="삐이"><h2 class="result-title" id="resultTitle"></h2></div><p class="result-copy" id="resultCopy"></p><div class="result-stat" id="resultStat"></div><button class="primary-btn result-ok" id="resultOk">확인</button></div></div>
+<div class="overlay" id="roomModal" hidden><div class="sheet"><div class="sheet-head"><span>방 꾸미기 기능은 제거되었습니다.</span><button class="close" data-close="roomModal">×</button></div><div id="roomSelected"></div><button class="primary-btn" id="roomSave">확인</button></div></div>
 <div class="overlay" id="cameraModal"><div class="sheet camera-sheet"><div class="sheet-head"><span id="cameraTitle">📷 사진 촬영</span><button class="close" id="cameraClose" aria-label="닫기">×</button></div><img class="camera-target" id="cameraTarget" src="assets/frying-pan.svg" alt="오늘의 사물 프라이팬" hidden><video class="camera-view" id="cameraVideo" autoplay playsinline muted></video><img class="camera-view camera-preview" id="cameraPreview" alt="촬영한 사진 미리보기" hidden><canvas id="cameraCanvas" hidden></canvas><p class="camera-note" id="cameraStatus">카메라를 연결하고 있습니다.</p><p class="camera-note">앨범에는 접근하지 않습니다. 직접 촬영한 사진만 AI 판정 요청에 전송됩니다.</p><div class="camera-actions"><button class="primary-btn" id="cameraCapture">사진 찍기</button><button class="secondary-btn" id="cameraRetake" hidden>다시 찍기</button><button class="primary-btn" id="cameraSubmit" hidden>AI 판정 제출</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const names=['힘','지능','센스','운','지구력'];const mealDefs=[['아침',6,9],['오전 간식',9,11],['점심',12,14],['오후 간식',14,16],['저녁',17,20],['야식',20,24]];const today=()=>new Date().toLocaleDateString('en-CA');const fresh=()=>({day:today(),energy:10,stats:{힘:0,지능:0,센스:0,운:0,지구력:0},meals:Array(6).fill(false),mealReward:false,uses:{힘:0,지능:0,센스:0,운:0,지구력:0},real:{walk:false,quiz:false,object:false,moon:false}});let state;try{state=JSON.parse(localStorage.getItem('little-evolution-v9'))||JSON.parse(localStorage.getItem('little-evolution-v8'))||JSON.parse(localStorage.getItem('little-evolution-v7'))||JSON.parse(localStorage.getItem('little-evolution-v5'))||fresh()}catch{state=fresh()}if(!state.stats)state=fresh();if(state.day!==today()){state={...state,day:today(),energy:10,meals:Array(6).fill(false),mealReward:false,uses:{힘:0,지능:0,센스:0,운:0,지구력:0},real:{walk:false,quiz:false,object:false,moon:false}};}
+const names=['힘','지능','센스','운','지구력'];const mealDefs=[['아침',6,9],['오전 간식',9,11],['점심',12,14],['오후 간식',14,16],['저녁',17,20],['야식',20,24]];const today=()=>new Date().toLocaleDateString('en-CA');const fresh=()=>({day:today(),energy:10,stats:{힘:0,지능:0,센스:0,운:0,지구력:0},meals:Array(6).fill(false),mealReward:false,chatCount:0,talkReward:false,battleUses:0,uses:{힘:0,지능:0,센스:0,운:0,지구력:0},real:{walk:false,quiz:false,object:false,moon:false}});let state;try{state=JSON.parse(localStorage.getItem('little-evolution-v9'))||JSON.parse(localStorage.getItem('little-evolution-v8'))||JSON.parse(localStorage.getItem('little-evolution-v7'))||JSON.parse(localStorage.getItem('little-evolution-v5'))||fresh()}catch{state=fresh()}if(!state.stats)state=fresh();if(state.day!==today()){state={...state,day:today(),energy:10,meals:Array(6).fill(false),mealReward:false,chatCount:0,talkReward:false,battleUses:0,uses:{힘:0,지능:0,센스:0,운:0,지구력:0},real:{walk:false,quiz:false,object:false,moon:false}};}
 const $=id=>document.getElementById(id);function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}function save(){localStorage.setItem('little-evolution-v9',JSON.stringify(state));render()}const GROWTH_MULTIPLIER=3;function addStat(n,v){const old=state.stats[n];state.stats[n]=Math.min(100,+(old+v*GROWTH_MULTIPLIER).toFixed(3));return +(state.stats[n]-old).toFixed(3)}function spend(n){if(state.energy<1){toast('에너지가 부족해요!');return false}if(state.uses[n]>=3){toast(n+' 활동은 오늘 3회 완료했어요.');return false}state.energy--;state.uses[n]++;return true}
 function currentMeal(){const h=new Date().getHours()+new Date().getMinutes()/60;return mealDefs.findIndex((m,i)=>h>=m[1]&&h<m[2]&&!state.meals[i])}function nextMealText(){const h=new Date().getHours()+new Date().getMinutes()/60;const i=currentMeal();if(i>=0)return mealDefs[i][0]+' 시간이에요! 삐이에게 밥을 주세요.';const next=mealDefs.find(m=>h<m[1]);return next?`다음 식사는 ${next[0]} · ${String(next[1]).padStart(2,'0')}:00`:'오늘 식사는 모두 끝났어요!'}function speechLine(){const h=new Date().getHours()+new Date().getMinutes()/60;const i=currentMeal();if(i>=0)return ['배고파!!! 아침밥 줘!','오전 간식 먹고 싶어~','점심시간이야! 꼬르륵~','간식 먹을래!','저녁밥 기다렸어!','야식은 없을까?'][i];if(state.energy>=7)return '에너지가 남아돌아~!';if(state.energy<=2)return '오늘은 많이 움직였어…';return ['나랑 놀아줄 거야?','여기저기 구경하고 있어~','오늘도 같이 성장하자!','저기 꽃이 예쁘다!'][Math.floor(Date.now()/10000)%4]}
 function render(){const total=Object.values(state.stats).reduce((a,b)=>a+b,0);const level=Math.min(10,Math.floor(total/10)+1);const src=level===1?'assets/stage1-egg.png':level<=3?'assets/stage2-chick.png':level<=6?'assets/stage4-crested.png':'assets/stage7-winged.png';$('petSprite').src=src;$('energyValue').textContent=state.energy;$('levelLabel').textContent=`LEVEL ${level} · ${level===1?'알에서 깨어나는 중':level<=3?'성장 중':level<=6?'새로운 모습으로 성장 중':'화려하게 진화 중'}`;$('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();$('dayLabel').textContent='DAY '+String(Math.floor((Date.now()-new Date('2026-12-06').getTime())/86400000)+1).padStart(2,'0');$('statGrid').innerHTML=names.map(n=>`<div class="stat-box"><div class="stat-top"><span>${n}</span><span class="stat-value">${state.stats[n].toFixed(2)}</span></div><div class="track"><div class="fill" style="width:${state.stats[n]}%"></div></div><small style="font-size:10px;color:#8b9295">오늘 활동 ${state.uses[n]}/3회</small></div>`).join('');const levelStart=(level-1)*10;const progress=level===10?100:(total-levelStart)/10*100;$('evoTitle').textContent=level===10?'최종 진화 단계':'LEVEL '+level+' → '+(level+1)+' 진화';$('evoCount').textContent=level===10?total.toFixed(2)+' / 90+':(total-levelStart).toFixed(2)+' / 10';$('evoFill').style.width=Math.max(0,Math.min(100,progress))+'%';$('evoHint').textContent=level===10?'최종 외형에 도달했습니다. 능력치는 계속 성장할 수 있어요.':'능력치 총합 '+((level)*10).toFixed(0)+'에 도달하면 진화합니다.';renderMeals();updateButtons();renderDex()}
 function renderDex(){const total=Object.values(state.stats).reduce((a,b)=>a+b,0),level=Math.min(10,Math.floor(total/10)+1);const portraits={egg:'assets/stage1-egg.png',chick:'assets/stage2-chick.png',crest:'assets/stage4-crested.png',wing:'assets/stage7-winged.png'};const node=(lv,label,asset,branch=false)=>{const unlocked=level>=lv;return `<div class="dex-node ${unlocked?'unlocked':'locked'}"><div class="dex-portrait ${unlocked?'':'locked'}">${unlocked?`<img src="${asset}" alt="${label}">`:'❔'}</div><div class="dex-label">LEVEL ${lv}<br>${unlocked?label:'미발견'}</div></div>`};$('dexTree').innerHTML=`${node(1,'알',portraits.egg)}<div class="dex-connector"></div>${node(2,'아기 삐이',portraits.chick)}<div class="dex-connector"></div>${node(3,'성장한 삐이',portraits.chick)}<div class="dex-branches">${node(4,'힘의 진화',portraits.crest)}${node(4,'지능의 진화',portraits.crest)}${node(4,'센스의 진화',portraits.crest)}${node(4,'행운의 진화',portraits.crest)}</div><div class="dex-connector"></div><div class="dex-branches">${node(7,'날개 진화',portraits.wing)}${node(8,'빛의 진화',portraits.wing)}${node(9,'수호자 진화',portraits.wing)}${node(10,'최종 진화',portraits.wing)}</div>`}
 function renderMeals(){const active=currentMeal();$('mealOptions').innerHTML=mealDefs.map((m,i)=>{const done=state.meals[i],isActive=i===active;return `<div class="meal-option ${done?'done':''} ${isActive?'active':''}"><span>${['🌅','🍎','🍱','🍪','🍛','🌙'][i]} ${m[0]} <small style="color:#92999a">${String(m[1]).padStart(2,'0')}:00–${String(m[2]).padStart(2,'0')}:00</small></span><button class="${isActive&&!done?'primary-btn':'secondary-btn'}" data-feed="${i}" ${done||!isActive?'disabled':''}>${done?'먹었어요':isActive?'먹이 주기':'시간 전/종료'}</button></div>`}).join('')}
-function updateButtons(){document.querySelectorAll('[data-real]').forEach(b=>{const k=b.dataset.real;b.disabled=k==='walk'||state.real[k];b.textContent=k==='walk'?'연동 필요':state.real[k]?'완료':k==='quiz'?'도전':'촬영'});const mi=currentMeal();$('feedOpen').disabled=mi<0;$('feedOpen').textContent=mi<0?'🪱 식사 시간 아님':'🪱 먹이주기';}
+function updateButtons(){document.querySelectorAll('button[data-real]').forEach(b=>{const k=b.dataset.real;b.disabled=k==='walk'||state.real[k];b.textContent=k==='walk'?'연동 필요':state.real[k]?'완료':k==='quiz'?'도전':'촬영'});$('feedOpen').disabled=false;$('feedOpen').textContent='먹이주기';}
 function open(id){$(id).classList.add('show')}function close(id){$(id).classList.remove('show')}$('statsOpen').onclick=()=>open('statsModal');$('dexOpen').onclick=()=>{renderDex();open('dexModal')};$('feedOpen').onclick=()=>{renderMeals();open('mealModal')};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));$('mealOptions').addEventListener('click',e=>{const b=e.target.closest('[data-feed]');if(!b)return;const i=+b.dataset.feed;if(currentMeal()!==i||state.meals[i])return;state.meals[i]=true;$('habitat').classList.remove('eating');$('worm').style.display='block';void $('habitat').offsetWidth;$('habitat').classList.add('eating');$('speech').textContent='우와! 지렁이다! 냠냠 맛있어~';$('speech').style.opacity='1';toast('지렁이를 바닥에 떨어뜨렸어요! 삐이가 먹으러 가요.');setTimeout(()=>{$('worm').style.display='none';$('speech').textContent='냠냠! 맛있게 먹었어!'},1850);if(state.meals.every(Boolean)&&!state.mealReward){const gained=addStat('힘',.02);state.mealReward=true;setTimeout(()=>toast(gained?'하루 식사 완료! 힘 +'+gained.toFixed(2):'하루 식사 완료!'),1900)}save();renderMeals();setTimeout(()=>$('habitat').classList.remove('eating'),2400)});
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+b.dataset.view))});document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{if(b.dataset.gameback!==undefined)return;document.getElementById('gameList').style.display='none';document.querySelectorAll('.game-screen').forEach(x=>x.classList.toggle('active',x.id==='game-'+b.dataset.game));if(b.dataset.game==='luck')setTimeout(setupRoulette,40)});document.querySelectorAll('[data-gameback]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.game-screen').forEach(x=>x.classList.remove('active'));document.getElementById('gameList').style.display='flex'});
 // Tap game
@@ -143,6 +204,373 @@ let room={theme:'grass',items:[]};try{room=JSON.parse(localStorage.getItem('litt
 const themeClasses=['theme-grass','theme-apt','theme-boxing','theme-basement'];function applyRoom(){const h=$('habitat');h.classList.remove(...themeClasses);h.classList.add('theme-'+room.theme);$('roomDecor').innerHTML=room.items.map((it,i)=>`<span style="left:${12+(i%3)*34}%;top:${18+Math.floor(i/3)*22}%">${it}</span>`).join('')}
 $('roomOpen').onclick=()=>{document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===room.theme));document.querySelectorAll('[data-decor]').forEach(b=>b.classList.toggle('selected',room.items.includes(b.dataset.decor)));$('roomSelected').textContent=room.items.length?room.items.join(' '):'선택한 아이템이 없습니다.';open('roomModal')};document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{room.theme=b.dataset.theme;document.querySelectorAll('[data-theme]').forEach(x=>x.classList.toggle('selected',x===b))});document.querySelectorAll('[data-decor]').forEach(b=>b.onclick=()=>{const v=b.dataset.decor;room.items=room.items.includes(v)?room.items.filter(x=>x!==v):[...room.items,v].slice(0,6);b.classList.toggle('selected',room.items.includes(v));$('roomSelected').textContent=room.items.join(' ')||'선택한 아이템이 없습니다.'});$('roomSave').onclick=()=>{localStorage.setItem('little-evolution-room-v9',JSON.stringify(room));applyRoom();close('roomModal');toast('삐이의 방을 꾸몄어요!')};
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{const lines={play:['우와! 같이 놀자!','통통! 신난다!'],praise:['헤헤, 나 잘했지?','칭찬 들으니까 힘이 나!'],talk:['오늘은 어떤 하루였어?','나는 여기서 꽃 구경했어!'],rest:['응! 잠깐 쉬었다가 놀자~','포근포근 졸려…']};$('speech').textContent=lines[b.dataset.chat][Math.floor(Math.random()*2)];$('petSprite').style.animation='none';void $('petSprite').offsetWidth;$('petSprite').style.animation='hop .45s ease-in-out 3';toast('삐이가 반응했어요!')});
-const ranks=Array.from({length:20},(_,i)=>({name:['노란삐약이','구름이','삐약몬','초코','햇살이','별이','콩이','보리','몽실이','레몬','복숭이','단추','솜이','토리','구구','망고','두부','모찌','밤이','초롱이'][i],level:32-i,emoji:['🐥','🐤','🐣','🐦'][i%4]}));$('rankList').innerHTML=ranks.map((r,i)=>`<div class="rank-card"><span class="rank-no">${i+1}</span><span class="rank-avatar">${r.emoji}</span><span class="rank-name">${r.name}</span><span class="rank-score">LEVEL ${r.level}</span></div>`).join('');$('myRank').textContent='#21';document.querySelector('.my-rank small').textContent='삐이 · LEVEL '+Math.min(10,Math.floor(Object.values(state.stats).reduce((a,b)=>a+b,0)/10)+1);applyRoom();
-render();setInterval(()=>{if(!document.querySelector('.overlay.show')){ $('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();updateButtons();}},30000);if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js?v=10',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+const ranks=Array.from({length:20},(_,i)=>({name:['노란삐약이','구름이','삐약몬','초코','햇살이','별이','콩이','보리','몽실이','레몬','복숭이','단추','솜이','토리','구구','망고','두부','모찌','밤이','초롱이'][i],level:32-i,emoji:'삐'}));$('rankList').innerHTML=ranks.map((r,i)=>`<div class="rank-card"><span class="rank-no">${i+1}</span><span class="rank-avatar">${r.emoji}</span><span class="rank-name">${r.name}</span><span class="rank-score">LEVEL ${r.level}</span></div>`).join('');$('myRank').textContent='#21';document.querySelector('.my-rank small').textContent='삐이 · LEVEL '+Math.min(10,Math.floor(Object.values(state.stats).reduce((a,b)=>a+b,0)/10)+1);applyRoom();
+render();setInterval(()=>{if(!document.querySelector('.overlay.show')){ $('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();updateButtons();}},30000);if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js?v=12',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+</script><script>
+state.chatCount=Number(state.chatCount)||0;
+state.talkReward=Boolean(state.talkReward);
+state.battleUses=Number(state.battleUses)||0;
+state.energyAdUses=state.energyAdUsesDay===today()?Number(state.energyAdUses)||0:0;
+state.energyAdUsesDay=today();
+state.uses=state.uses||{};
+names.forEach(name=>{state.uses[name]=Number(state.uses[name])||0});
+state.real=state.real||{walk:false,quiz:false,object:false,moon:false};
+state.meals=Array.isArray(state.meals)?state.meals:Array(6).fill(false);
+
+window.addStat=function(name,amount){
+  const previous=Number(state.stats[name])||0;
+  state.stats[name]=Math.min(100,+(previous+amount).toFixed(2));
+  return +(state.stats[name]-previous).toFixed(2);
+};
+const baseUpdateButtons=updateButtons;
+window.updateButtons=function(){
+  baseUpdateButtons();
+  $('feedOpen').disabled=false;
+  $('feedOpen').textContent='먹이주기';
+};
+const baseRender=render;
+function renderCounters(){
+  document.querySelectorAll('[data-uses]').forEach(label=>{
+    const stat=label.dataset.uses;
+    label.textContent=(state.uses[stat]||0)+'/3';
+  });
+  document.querySelectorAll('.activity-count').forEach(label=>{
+    const row=label.closest('.activity-row');
+    const key=row.dataset.real;
+    label.textContent=`${label.dataset.stat} ${state.real[key]?'1/1':'0/1'}`;
+  });
+  $('energyAdCount').textContent=`(${state.energyAdUses}/3)`;
+  $('energyAdReward').disabled=state.energyAdUses>=3;
+}
+window.render=function(){baseRender();renderCounters()};
+const baseRenderDex=renderDex;
+window.renderDex=function(){baseRenderDex();document.querySelectorAll('.dex-portrait.locked').forEach(node=>node.textContent='?')};
+window.renderMeals=function(){
+  const active=currentMeal();
+  $('mealOptions').innerHTML=mealDefs.map((meal,index)=>{
+    const done=state.meals[index],available=index===active;
+    return `<div class="meal-option ${done?'done':''} ${available?'active':''}"><span>${meal[0]} <small>${String(meal[1]).padStart(2,'0')}:00–${String(meal[2]).padStart(2,'0')}:00</small></span><button class="${available&&!done?'primary-btn':'secondary-btn'}" data-feed="${index}" ${done||!available?'disabled':''}>${done?'먹었어요':available?'먹이 주기':'시간 전/종료'}</button></div>`;
+  }).join('');
+};
+function randomStat(){return names[Math.floor(Math.random()*names.length)]}
+function showView(name){
+  document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id==='view-'+name));
+  document.querySelectorAll('.nav-btn').forEach(button=>button.classList.toggle('active',button.dataset.view===name));
+  if(name!=='games'){
+    document.querySelectorAll('.game-screen').forEach(screen=>screen.classList.remove('active'));
+    $('gameList').style.display='flex';
+  }
+}
+let selectedGame=null,activeGame=null,resultDestination=null,introTimer=null,energyRewardPending=false;
+let tapPhase='idle',tapRunning=false,puzzleActive=false,ladderRunning=false;
+let ladderMap=[],ladderEnds=[],ladderRungs=[],selectedLadder=-1,ladderPath=[],ladderFrame=0;
+let returnAfterResult=null;
+function showGame(name){
+  selectedGame=name;
+  showView('games');
+  $('gameList').style.display='none';
+  document.querySelectorAll('.game-screen').forEach(screen=>screen.classList.toggle('active',screen.id==='game-'+name));
+  if(name==='puzzle')requestAnimationFrame(alignPuzzleExit);
+  if(name==='luck')setupLadder();
+  renderCounters();
+}
+function showIntro(label,source,onDone){
+  clearIntro();
+  const intro=document.createElement('div');
+  intro.className='game-intro';
+  intro.innerHTML=`<img src="${source}" alt="삐이"><small>${label}</small>`;
+  document.querySelector('.app').appendChild(intro);
+  introTimer=setTimeout(()=>{intro.remove();introTimer=null;onDone()},1500);
+}
+function clearIntro(){
+  if(introTimer){clearTimeout(introTimer);introTimer=null}
+  document.querySelectorAll('.game-intro').forEach(node=>node.remove());
+}
+function showResult(title,copy,variant,statText,destination,failed){
+  clearIntro();
+  const image=$('resultPet');
+  image.src='assets/red-b.png';
+  image.style.filter=failed?'grayscale(.35) brightness(.9) drop-shadow(0 8px 0 #04387666)':'drop-shadow(0 8px 0 #04387666)';
+  $('resultTitle').textContent=title;
+  $('resultCopy').textContent=copy;
+  $('resultStat').textContent=statText||'';
+  returnAfterResult=destination;
+  open('resultModal');
+}
+function statSummary(name,before,after,growth){
+  return `${name} ${before.toFixed(2)} → ${after.toFixed(2)} (+${growth.toFixed(2)})`;
+}
+function finishForGame(game,success,destination,statName,growth,copy){
+  const before=statName?Number(state.stats[statName])||0:0;
+  let gained=0;
+  if(success&&statName)gained=addStat(statName,growth);
+  activeGame=null;
+  if(game==='tap'){tapPhase='idle';tapRunning=false;clearInterval(tapInterval);$('tapButton').disabled=true;$('tapStart').disabled=false}
+  if(game==='puzzle'){puzzleActive=false;puzzleStarted=false;$('puzzleGiveUp').disabled=true}
+  if(game==='luck'){ladderRunning=false;if(ladderFrame)clearTimeout(ladderFrame);$('raceStart').disabled=false}
+  save();
+  const outcome=success?'성공!':game==='luck'?'꽝!':'실패!';
+  const detail=success?copy:(game==='luck'?'아쉽지만 꽝이에요. 능력치는 성장하지 않았어요.':'능력치 성장 실패');
+  showResult(outcome,detail,game==='tap'?'headband':game==='puzzle'?'glasses':'normal',success&&statName?statSummary(statName,before,Number(state.stats[statName]),gained):'',destination,!success);
+}
+function returnTo(destination){
+  if(destination==='list'){
+    selectedGame=null;
+    document.querySelectorAll('.game-screen').forEach(screen=>screen.classList.remove('active'));
+    $('gameList').style.display='flex';
+    showView('games');
+    return;
+  }
+  if(destination&&destination.indexOf('view-')===0){showView(destination.slice(5));return}
+  showGame(destination||selectedGame||'tap');
+  if(destination==='tap'){
+    $('tapCount').textContent='0';$('tapTime').textContent='20.0';$('tapReady').textContent='READY!';$('tapButton').disabled=true;
+    $('tapStart').disabled=(state.uses['힘']||0)>=3;
+  }else if(destination==='puzzle'){
+    loadPuzzle();$('puzzleGiveUp').disabled=true;$('puzzleStart').disabled=(state.uses['지능']||0)>=3;
+  }else if(destination==='luck'){
+    $('raceStart').disabled=true;$('raceResult').textContent='자리를 선택해 주세요.';
+  }
+}
+$('resultOk').onclick=()=>{close('resultModal');const destination=returnAfterResult;returnAfterResult=null;returnTo(destination)};
+$('splash').onclick=()=>{$('splash').hidden=true};
+$('energyInfo').onclick=()=>{renderCounters();open('energyModal')};
+$('energyAdReward').onclick=event=>{
+  if(energyRewardPending||state.energyAdUses>=3)return;
+  if(state.energy>=10){toast('오늘의 에너지가 이미 가득 찼어요.');return}
+  const start=event.currentTarget.getBoundingClientRect();
+  const target=$('energyInfo').getBoundingClientRect();
+  const bolt=document.createElement('span');
+  bolt.className='energy-bolt-fly';
+  bolt.textContent='⚡';
+  bolt.style.left=`${start.left+start.width/2-18}px`;
+  bolt.style.top=`${start.top+start.height/2-18}px`;
+  bolt.style.setProperty('--bolt-x',`${target.left+target.width/2-(start.left+start.width/2)}px`);
+  bolt.style.setProperty('--bolt-y',`${target.top+target.height/2-(start.top+start.height/2)}px`);
+  document.body.appendChild(bolt);
+  energyRewardPending=true;
+  close('energyModal');
+  setTimeout(()=>{
+    state.energy=Math.min(10,state.energy+1);
+    state.energyAdUses++;
+    save();
+    $('energyInfo').classList.add('impact');
+    setTimeout(()=>$('energyInfo').classList.remove('impact'),360);
+    bolt.remove();
+    energyRewardPending=false;
+    toast('광고 보상 · 에너지 +1');
+  },580);
+};
+$('feedOpen').onclick=()=>{renderMeals();open('mealModal')};
+const mealOptions=$('mealOptions');
+mealOptions.replaceWith(mealOptions.cloneNode(true));
+$('mealOptions').addEventListener('click',event=>{
+  const button=event.target.closest('[data-feed]');
+  if(!button)return;
+  const index=Number(button.dataset.feed);
+  if(currentMeal()!==index||state.meals[index])return;
+  state.meals[index]=true;
+  const stat=randomStat(),gained=addStat(stat,.05);
+  $('habitat').classList.remove('eating');
+  void $('habitat').offsetWidth;
+  $('habitat').classList.add('eating');
+  $('speech').textContent='냠냠! 맛있게 먹을게!';
+  toast(`${stat} +${gained.toFixed(2)}`);
+  if(state.meals.every(Boolean)&&!state.mealReward){
+    state.mealReward=true;
+    const bonusStat=randomStat(),bonus=addStat(bonusStat,.05);
+    setTimeout(()=>toast(`오늘 먹이 완료 · ${bonusStat} +${bonus.toFixed(2)}`),850);
+  }
+  save();
+  close('mealModal');
+  setTimeout(()=>$('habitat').classList.remove('eating'),1900);
+});
+document.querySelectorAll('[data-chat]').forEach(button=>button.onclick=()=>{
+  const lines={play:['우와! 같이 놀자!','통통! 신난다!'],praise:['헤헤, 나 잘했지?','칭찬 들으니까 힘이 나!'],talk:['오늘은 어떤 하루였어?','나는 여기서 꽃 구경했어!'],rest:['응! 잠깐 쉬었다가 놀자~','포근포근 졸려…']};
+  let dialogue=lines[button.dataset.chat][Math.floor(Math.random()*2)];
+  state.chatCount++;
+  if(state.chatCount>=10&&!state.talkReward){
+    state.talkReward=true;
+    const gained=addStat('지능',.05);
+    dialogue+=gained?` 지능이 ${gained.toFixed(2)} 성장했어!`:' 오늘 대화 보상을 받았어!';
+  }
+  save();
+  $('speech').textContent=dialogue;
+});
+const activePlay=()=>tapPhase!=='idle'||puzzleActive||ladderRunning;
+function leaveGame(destination){
+  if(!activePlay()){returnTo(destination);return}
+  if(!confirm('게임에서 나가면 에너지가 사용되고 실패 처리됩니다. 정말 나가시겠습니까?'))return;
+  const game=activeGame||selectedGame;
+  finishForGame(game,false,destination,null,0,'');
+}
+document.querySelectorAll('[data-game]').forEach(button=>button.onclick=()=>showGame(button.dataset.game));
+document.querySelectorAll('[data-gameback]').forEach(button=>button.onclick=()=>leaveGame('list'));
+document.querySelectorAll('.nav-btn').forEach(button=>button.onclick=()=>leaveGame('view-'+button.dataset.view));
+
+function startTap(){
+  if(!spend('힘'))return;
+  activeGame='tap';tapPhase='countdown';tapRunning=false;tapCount=0;
+  $('tapCount').textContent='0';$('tapTime').textContent='20.0';$('tapStart').disabled=true;
+  $('tapButton').disabled=true;$('tapReady').textContent='READY!';
+  save();
+  const intro=document.createElement('div');
+  intro.className='game-intro';intro.id='tapIntro';
+  intro.innerHTML='<img src="assets/red-b.png" alt="삐이"><small id="tapCountdown">3</small>';
+  document.querySelector('.app').appendChild(intro);
+  let count=3;
+  const tick=()=>{const label=$('tapCountdown');if(!label)return;if(count>1){count--;label.textContent=count;introTimer=setTimeout(tick,500);return}
+    label.textContent='1';introTimer=setTimeout(()=>{intro.remove();introTimer=null;tapPhase='running';tapRunning=true;tapUntil=Date.now()+20000;$('tapButton').disabled=false;$('tapReady').textContent='READY!';tapInterval=setInterval(()=>{const remaining=Math.max(0,tapUntil-Date.now());$('tapTime').textContent=(remaining/1000).toFixed(1);if(!remaining)finishTapGame()},80)},500)
+  };
+  introTimer=setTimeout(tick,500);
+}
+function finishTapGame(){
+  if(tapPhase!=='running')return;
+  if(tapCount>=150)finishForGame('tap',true,'tap','힘',.05,'150회 달성!');
+  else finishForGame('tap',false,'tap',null,0,`${tapCount}회 터치 · 목표 150회`);
+}
+$('tapStart').onclick=startTap;
+$('tapButton').addEventListener('click',()=>{
+  if(tapPhase!=='running'||tapUntil<=Date.now())return;
+  $('tapButton').classList.remove('tap-impact');void $('tapButton').offsetWidth;$('tapButton').classList.add('tap-impact');
+});
+
+puzzleLevels.splice(3);
+function drawPuzzleBoard(){
+  const board=$('puzzleBoard');
+  board.innerHTML='';
+  for(let index=0;index<36;index++){
+    const cell=document.createElement('div');
+    cell.className='cell';cell.style.gridRow=Math.floor(index/6)+1;cell.style.gridColumn=index%6+1;board.append(cell);
+  }
+  blocks.forEach(block=>{
+    const element=document.createElement('button');
+    element.className='block'+(block.target?' target':'');
+    element.setAttribute('aria-label',block.target?'빨간 블록':'블록');
+    element.style.gridRow=`${block.r+1}/span ${block.dir==='v'?block.len:1}`;
+    element.style.gridColumn=`${block.c+1}/span ${block.dir==='h'?block.len:1}`;
+    element.addEventListener('pointerdown',event=>{element.dataset.x=event.clientX;element.dataset.y=event.clientY});
+    element.addEventListener('pointerup',event=>{
+      if(!puzzleStarted)return;
+      const dx=event.clientX-Number(element.dataset.x),dy=event.clientY-Number(element.dataset.y);
+      const distance=block.dir==='h'?dx:dy;
+      if(Math.abs(distance)>12)moveBlock(block.id,distance>0?1:-1);
+    });
+    board.append(element);
+  });
+  const exit=document.createElement('div');exit.className='puzzle-exit';exit.textContent='→';exit.setAttribute('aria-label','출구');
+  board.append(exit);
+  alignPuzzleExit();
+  $('puzzleControls').innerHTML='';
+}
+function alignPuzzleExit(){
+  const board=$('puzzleBoard'),target=board.querySelector('.block.target'),exit=board.querySelector('.puzzle-exit');
+  if(target&&exit)exit.style.top=`${target.offsetTop+target.offsetHeight/2}px`;
+}
+window.drawPuzzle=drawPuzzleBoard;
+window.loadPuzzle=function(){
+  blocks=puzzleLevels[puzzleLevel].map(block=>({...block}));
+  puzzleMoves=0;
+  $('puzzleLevelLabel').textContent=`퍼즐 ${puzzleLevel+1} · 중상 난이도`;
+  drawPuzzleBoard();
+};
+window.moveBlock=function(id,direction){
+  if(!puzzleStarted)return;
+  const block=blocks.find(item=>item.id===id);
+  if(!block)return;
+  const row=block.r+(block.dir==='v'?direction:0),column=block.c+(block.dir==='h'?direction:0);
+  if(block.target&&column+block.len>6){puzzleWin();return}
+  if(row<0||column<0||row+(block.dir==='v'?block.len:1)>6||column+(block.dir==='h'?block.len:1)>6)return;
+  for(let part=0;part<block.len;part++){
+    const r=row+(block.dir==='v'?part:0),c=column+(block.dir==='h'?part:0);
+    if(blocks.some(other=>other.id!==id&&Array.from({length:other.len},(_,i)=>[other.r+(other.dir==='v'?i:0),other.c+(other.dir==='h'?i:0)]).some(([or,oc])=>or===r&&oc===c)))return;
+  }
+  block.r=row;block.c=column;puzzleMoves++;drawPuzzleBoard();
+};
+window.puzzleWin=function(){
+  if(!puzzleActive)return;
+  puzzleStarted=false;
+  finishForGame('puzzle',true,'puzzle','지능',.05,'출구 탈출 성공!');
+};
+window.loadPuzzle();
+$('puzzleStart').onclick=()=>{
+  if(!spend('지능'))return;
+  activeGame='puzzle';puzzleActive=true;puzzleStarted=false;
+  puzzleLevel=Math.min(2,(state.uses['지능']||1)-1);
+  loadPuzzle();$('puzzleStart').disabled=true;$('puzzleGiveUp').disabled=true;
+  save();
+  showIntro('START!','assets/red-b.png',()=>{if(puzzleActive){puzzleStarted=true;$('puzzleGiveUp').disabled=false}});
+};
+$('puzzleGiveUp').onclick=()=>{if(puzzleActive)finishForGame('puzzle',false,'puzzle',null,0,'')};
+
+function drawLadder(){
+  const canvas=$('ladderCanvas'),rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.floor(rect.width*dpr);canvas.height=Math.floor(rect.height*dpr);
+  const context=canvas.getContext('2d');context.setTransform(dpr,0,0,dpr,0,0);
+  const width=rect.width,height=rect.height,margin=25,top=27,bottom=height-31,step=(width-margin*2)/4,rowStep=(bottom-top)/(ladderRungs.length+1);
+  context.clearRect(0,0,width,height);context.fillStyle='#07549b';context.fillRect(0,0,width,height);
+  context.strokeStyle='#e7f5ff';context.lineWidth=3;
+  for(let column=0;column<5;column++){const x=margin+column*step;context.beginPath();context.moveTo(x,top);context.lineTo(x,bottom);context.stroke()}
+  ladderRungs.forEach((row,index)=>row.forEach(column=>{const y=top+(index+1)*rowStep;context.beginPath();context.moveTo(margin+column*step,y);context.lineTo(margin+(column+1)*step,y);context.stroke()}));
+  context.textAlign='center';context.font='bold 15px system-ui';context.fillStyle='#ffdf36';
+  for(let column=0;column<5;column++){const x=margin+column*step;context.fillText(String(column+1),x,18);context.fillText(ladderEnds[column],x,height-8)}
+}
+function setupLadder(){
+  ladderRungs=Array.from({length:10},()=>{const choices=[0,1,2,3].sort(()=>Math.random()-.5),selected=[];for(const value of choices){if(selected.every(item=>Math.abs(item-value)>1)&&selected.length<2)selected.push(value)}return selected.sort((a,b)=>a-b)});
+  ladderEnds=['꽝','꽝','꽝','꽝','야르!'].sort(()=>Math.random()-.5);
+  ladderMap=[];
+  for(let start=0;start<5;start++){let column=start;ladderRungs.forEach(row=>{if(row.includes(column))column++;else if(row.includes(column-1))column--});ladderMap[start]=column}
+  selectedLadder=-1;
+  $('ladderPicks').innerHTML=Array.from({length:5},(_,index)=>`<button type="button" data-ladder="${index}">${index+1}</button>`).join('');
+  $('ladderPicks').querySelectorAll('[data-ladder]').forEach(button=>button.onclick=()=>{
+    if(ladderRunning)return;
+    selectedLadder=Number(button.dataset.ladder);
+    $('ladderPicks').querySelectorAll('button').forEach(item=>item.classList.toggle('selected',item===button));
+    $('raceStart').disabled=false;
+    const runner=$('ladderRunner'),x=(25+selectedLadder*(($('ladderStage').clientWidth-50)/4))/$('ladderStage').clientWidth*100;
+    runner.style.display='block';runner.style.left=x+'%';runner.style.top='7%';
+    $('raceResult').textContent=`${selectedLadder+1}번 자리를 골랐어요.`;
+  });
+  $('raceStart').disabled=true;$('raceStart').hidden=false;$('ladderRunner').style.display='none';
+  requestAnimationFrame(drawLadder);
+}
+function runLadder(){
+  if(ladderRunning||selectedLadder<0)return;
+  if(!spend('운'))return;
+  activeGame='luck';ladderRunning=true;$('raceStart').disabled=true;$('raceStart').hidden=true;
+  save();
+  const overlay=$('ladderCountdown');overlay.innerHTML='<img src="assets/red-b.png" alt="삐이"><b>START!</b>';overlay.classList.add('show');
+  setTimeout(()=>{overlay.classList.remove('show');animateLadder()},1500);
+}
+function animateLadder(){
+  const rect=$('ladderCanvas').getBoundingClientRect(),width=rect.width,height=rect.height,margin=25,top=27,bottom=height-31,step=(width-margin*2)/4,rowStep=(bottom-top)/(ladderRungs.length+1);
+  let column=selectedLadder;ladderPath=[{x:margin+column*step,y:top}];
+  ladderRungs.forEach((row,index)=>{
+    const y=top+(index+1)*rowStep;
+    ladderPath.push({x:margin+column*step,y});
+    if(row.includes(column))column++;else if(row.includes(column-1))column--;
+    ladderPath.push({x:margin+column*step,y});
+  });
+  ladderPath.push({x:margin+column*step,y:bottom});
+  let point=0;
+  const runner=$('ladderRunner');
+  const move=()=>{
+    if(point>=ladderPath.length){const won=ladderEnds[column]==='야르!';finishForGame('luck',won,'luck',won?'운':null,.05,won?'야르! 행운이 함께했어요!':'');return}
+    runner.style.left=(ladderPath[point].x/width*100)+'%';
+    runner.style.top=(ladderPath[point].y/height*100)+'%';
+    point++;ladderFrame=setTimeout(move,115);
+  };
+  move();
+}
+$('raceStart').onclick=runLadder;
+window.addEventListener('resize',()=>{if(selectedGame==='luck'&&!ladderRunning)drawLadder();if(selectedGame==='puzzle')requestAnimationFrame(alignPuzzleExit)});
+document.querySelectorAll('[data-real]').forEach(button=>{
+  const key=button.dataset.real;
+  button.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();button.click()}
+  });
+});
+render();
 </script></main></body></html>
