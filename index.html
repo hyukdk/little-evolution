@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0758ad"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>삐이 키우기</title><link rel="manifest" href="manifest.webmanifest">
@@ -120,6 +120,33 @@ body,button{font-family:"Arial Rounded MT Bold","Trebuchet MS","Malgun Gothic",s
 .puzzle-board{background:#fff;border-color:#ffda35;overflow:visible}.cell{background:#fff;border-radius:2px}.puzzle-exit{right:-49px;top:0;width:42px;height:48px;display:grid;place-items:center;background:#fff;border:3px solid #ffda35;border-radius:11px;color:#0758ad;font-size:32px;line-height:1;font-weight:1000;text-shadow:none;white-space:nowrap;box-shadow:0 3px 0 #063d83;transform:translateY(-50%)}
 .game-intro{inset:0;background:transparent;color:#fff;text-shadow:2px 2px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111;pointer-events:none;animation:introPop .2s ease-out}.game-intro img{width:min(72vw,390px);height:52vh;object-fit:contain;filter:drop-shadow(0 6px 7px #001c4277)}.game-intro .headband,.game-intro .glasses{display:none}.game-intro small{position:absolute;top:calc(50% - 30vh);font-size:clamp(32px,10vw,54px);color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px #111,-2px -2px #111,2px -2px #111,-2px 2px #111}
 .result-overlay{padding:0;align-items:center;background:transparent;pointer-events:none}.result-overlay .result-sheet{position:relative;width:min(94vw,540px);max-width:540px;max-height:none;overflow:visible;padding:0 12px;background:transparent;border:0;box-shadow:none;pointer-events:auto}.result-pet-wrap{width:min(76vw,350px);height:min(42vh,350px);margin:0 auto 5px}.result-pet-wrap .result-title{position:absolute;z-index:3;top:-1.6em;left:0;right:0;font-size:clamp(42px,12vw,62px);margin:0}.result-copy{margin:0 0 5px;text-shadow:0 2px 3px #003d83}.result-stat{margin-bottom:8px}.result-ok{width:min(82vw,360px)}
+.result-overlay{background:rgba(3,44,91,.76)!important;pointer-events:auto!important;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));z-index:90!important}
+.result-overlay .result-sheet{display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:center;gap:8px 14px;width:min(94vw,520px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:18px;background:linear-gradient(145deg,#f9fdff,#dceeff);border:4px solid #fff;border-radius:26px;box-shadow:0 14px 0 #063d83,0 28px 50px #001d4777}
+.result-overlay.success .result-sheet{background:linear-gradient(145deg,#fffef1,#dff7c8)}
+.result-overlay.failure .result-sheet{background:linear-gradient(145deg,#f8fbff,#e5eaf4)}
+.result-pet-wrap{grid-row:1/4;width:100%;height:min(42vh,250px);margin:0;position:relative;display:grid;place-items:center}
+.result-pet{width:100%;height:100%;object-fit:contain}
+.result-pet-wrap .result-title{position:absolute!important;z-index:4!important;left:0!important;right:0!important;bottom:-2px!important;top:auto!important;font-size:clamp(28px,8vw,44px)!important;line-height:1;color:#0758ad;text-align:center;-webkit-text-stroke:0;text-shadow:0 3px 0 #fff,0 5px 12px #0758ad33}
+.success .result-pet-wrap .result-title{color:#d17a00}
+.failure .result-pet-wrap .result-title{color:#65758a}
+.result-copy{grid-column:2;grid-row:1;margin:0!important;color:#063d83;font-size:clamp(13px,3.5vw,16px);font-weight:900;line-height:1.45;text-align:left;text-shadow:none!important}
+.result-stat{grid-column:2;grid-row:2/4;min-height:54px;margin:0!important;padding:12px 10px;display:grid;align-items:center;border-radius:16px;background:#fff;border:2px solid #ffda35;color:#063d83;font-size:clamp(14px,4vw,18px);font-weight:1000;text-align:center;box-shadow:0 4px 0 #0a5794}
+.failure .result-stat{border-color:#b8c7d7}
+.result-ok{grid-column:1/3;grid-row:4;width:100%;min-height:48px;margin-top:4px;border:3px solid #fff;border-radius:16px;background:#0758ad!important;box-shadow:0 6px 0 #043d84;color:#fff;font-size:16px}
+.success .result-sheet:before{content:"✦  ★  ✦";position:absolute;left:12%;right:12%;top:-12px;text-align:center;color:#ffda35;font-size:24px;letter-spacing:12px;animation:resultSpark 1.1s ease-in-out infinite alternate}
+.failure .result-pet{transform:rotate(-3deg);filter:grayscale(.25) brightness(.92)!important}
+@keyframes resultSpark{to{transform:translateY(-5px) scale(1.04);opacity:.72}}
+.habitat.eating .worm{display:block;left:45%;bottom:25px;width:52px;height:34px;border-radius:50%;background:#a96c3d;animation:wormDrop .45s ease-out}
+.habitat.eating .worm:before{content:"";position:absolute;inset:7px 9px;border-radius:50%;border:3px dotted #f1be72}
+.feed-particle{position:absolute;z-index:8;pointer-events:none;font-size:20px;animation:feedParticle .9s ease-out forwards}
+@keyframes feedParticle{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translateY(-62px) scale(1.25) rotate(12deg);opacity:0}}
+.pet-happy{animation:happyJump .48s ease-in-out 3!important}
+.pet-sad{animation:sadSway .55s ease-in-out 3!important}
+@keyframes happyJump{50%{transform:translateY(-18px) scale(1.04)}}@keyframes sadSway{50%{transform:rotate(-5deg) translateY(4px)}}
+.tap-count.tap-pop{animation:tapPop .16s ease-out}@keyframes tapPop{50%{transform:scale(1.16);color:#ffef70}}
+.block.block-hit{animation:blockHit .18s ease-out}@keyframes blockHit{50%{transform:scale(.92);filter:brightness(.8)}}
+@media(max-height:650px){.result-overlay .result-sheet{gap:5px 10px;padding:12px}.result-pet-wrap{height:27vh}.result-ok{min-height:44px}.result-copy{font-size:13px}.result-stat{min-height:46px}}
+@media(max-width:380px){.result-overlay .result-sheet{grid-template-columns:95px minmax(0,1fr);padding:12px}.result-pet-wrap{height:180px}.result-pet-wrap .result-title{font-size:32px!important}.result-stat{font-size:13px}}
 .ladder-countdown{background:transparent}.ladder-countdown img{width:min(68vw,300px);height:min(48vh,380px);object-fit:contain;filter:drop-shadow(0 6px 7px #001c4277)}.ladder-countdown b{position:absolute;top:calc(50% - 30vh);font-size:clamp(34px,10vw,56px);color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px #111,-2px -2px #111,2px -2px #111,-2px 2px #111}.ladder-runner{width:48px;height:52px;filter:drop-shadow(0 2px 2px #001d47)}
 #view-battle{background:#fff;color:#06458d;border-radius:18px}.battle-title{color:#0758ad;text-shadow:none}.battle-sub{color:#06458d}.battle-view>div:last-child{color:#06458d}.hardhat{display:none}
 .energy-ad-reward,.chat-grid button,.activity-count,.tap-ready,.tap-count{font-family:"Arial Rounded MT Bold","Trebuchet MS","Malgun Gothic",sans-serif}
@@ -218,7 +245,7 @@ function drawPuzzle(){const board=$('puzzleBoard');board.innerHTML='';for(let i=
 function moveBlock(id,d){if(!puzzleStarted)return;let b=blocks.find(x=>x.id===id);let r=b.r+(b.dir==='v'?d:0),c=b.c+(b.dir==='h'?d:0);if(b.target&&c+b.len>6){puzzleWin();return}if(r<0||c<0||r+(b.dir==='v'?b.len:1)>6||c+(b.dir==='h'?b.len:1)>6)return;for(let k=0;k<b.len;k++){let rr=r+(b.dir==='v'?k:0),cc=c+(b.dir==='h'?k:0);if(blocks.some(o=>o.id!==id&&Array.from({length:o.len},(_,j)=>[o.r+(o.dir==='v'?j:0),o.c+(o.dir==='h'?j:0)]).some(([a,z])=>a===rr&&z===cc)))return}b.r=r;b.c=c;puzzleMoves++;drawPuzzle()}
 function puzzleWin(){puzzleStarted=false;const g=addStat('지능',.05);toast(g?'탈출 성공! 지능 +'+g.toFixed(2):'탈출 성공!');$('puzzleLevelLabel').textContent=`LEVEL ${puzzleLevel+1} 완료 · ${puzzleMoves}회 이동`;save()}
 $('puzzleStart').onclick=()=>{if(!spend('지능'))return;puzzleStarted=true;loadPuzzle();save()};$('puzzleReset').onclick=()=>{puzzleStarted=true;loadPuzzle()};$('puzzleNext').onclick=()=>{puzzleLevel=(puzzleLevel+1)%puzzleLevels.length;puzzleStarted=false;loadPuzzle()};loadPuzzle();
-$('adWatch').onclick=()=>{if(!spend('센스'))return;const g=addStat('센스',.05);toast(g?'응원 완료! 센스 +'+g.toFixed(2):'완료!');save()};
+$('adWatch').onclick=()=>{if(!spend('센스'))return;const before=Number(state.stats['센스'])||0;const g=addStat('센스',.05);save();showResult(g?'응원 성공!':'응원 완료!',g?'삐이가 응원의 힘을 느꼈어요!':'센스 능력치가 이미 최대치예요.','normal',g?statSummary('센스',before,Number(state.stats['센스']),g):'','list',!g)};
 // Marble roulette-inspired race: a dark maze map, four marbles, automatic randomized physics-like motion.
 let rouletteFrame=null,rouletteRunning=false,rouletteBalls=[];function setupRoulette(){const canvas=$('rouletteCanvas');if(!canvas)return;const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);drawRoulette(ctx,rect.width,rect.height,rouletteBalls,false)}
 function drawRoulette(ctx,w,h,balls,glow){ctx.clearRect(0,0,w,h);ctx.fillStyle='#050812';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#15273a';ctx.lineWidth=1;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
@@ -244,7 +271,7 @@ const themeClasses=['theme-grass','theme-apt','theme-boxing','theme-basement'];f
 $('roomOpen').onclick=()=>{document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===room.theme));document.querySelectorAll('[data-decor]').forEach(b=>b.classList.toggle('selected',room.items.includes(b.dataset.decor)));$('roomSelected').textContent=room.items.length?room.items.join(' '):'선택한 아이템이 없습니다.';open('roomModal')};document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{room.theme=b.dataset.theme;document.querySelectorAll('[data-theme]').forEach(x=>x.classList.toggle('selected',x===b))});document.querySelectorAll('[data-decor]').forEach(b=>b.onclick=()=>{const v=b.dataset.decor;room.items=room.items.includes(v)?room.items.filter(x=>x!==v):[...room.items,v].slice(0,6);b.classList.toggle('selected',room.items.includes(v));$('roomSelected').textContent=room.items.join(' ')||'선택한 아이템이 없습니다.'});$('roomSave').onclick=()=>{localStorage.setItem('little-evolution-room-v9',JSON.stringify(room));applyRoom();close('roomModal');toast('삐이의 방을 꾸몄어요!')};
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{const lines={play:['우와! 같이 놀자!','통통! 신난다!'],praise:['헤헤, 나 잘했지?','칭찬 들으니까 힘이 나!'],talk:['오늘은 어떤 하루였어?','나는 여기서 꽃 구경했어!'],rest:['응! 잠깐 쉬었다가 놀자~','포근포근 졸려…']};$('speech').textContent=lines[b.dataset.chat][Math.floor(Math.random()*2)];$('petSprite').style.animation='none';void $('petSprite').offsetWidth;$('petSprite').style.animation='hop .45s ease-in-out 3';toast('삐이가 반응했어요!')});
 const ranks=Array.from({length:20},(_,i)=>({name:['노란삐약이','구름이','삐약몬','초코','햇살이','별이','콩이','보리','몽실이','레몬','복숭이','단추','솜이','토리','구구','망고','두부','모찌','밤이','초롱이'][i],level:32-i,emoji:'삐'}));$('rankList').innerHTML=ranks.map((r,i)=>`<div class="rank-card"><span class="rank-no">${i+1}</span><span class="rank-avatar">${r.emoji}</span><span class="rank-name">${r.name}</span><span class="rank-score">LEVEL ${r.level}</span></div>`).join('');$('myRank').textContent='#21';document.querySelector('.my-rank small').textContent='삐이 · LEVEL '+Math.min(10,Math.floor(Object.values(state.stats).reduce((a,b)=>a+b,0)/10)+1);applyRoom();
-render();setInterval(()=>{if(!document.querySelector('.overlay.show')){ $('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();updateButtons();}},30000);if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js?v=17',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+render();setInterval(()=>{if(!document.querySelector('.overlay.show')){ $('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();updateButtons();}},30000);if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js?v=18',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 </script><script>
 state.chatCount=Number(state.chatCount)||0;
 state.talkReward=Boolean(state.talkReward);
@@ -354,6 +381,9 @@ function clearIntro(){
 }
 function showResult(title,copy,variant,statText,destination,failed){
   clearIntro();
+  $('resultModal').classList.toggle('success',!failed);
+  $('resultModal').classList.toggle('failure',!!failed);
+  $('resultModal').setAttribute('aria-live','assertive');
   const image=$('resultPet');
   image.src='assets/red-b.png';
   image.style.filter=failed?'grayscale(.35) brightness(.9) drop-shadow(0 8px 0 #04387666)':'drop-shadow(0 8px 0 #04387666)';
@@ -440,6 +470,19 @@ $('mealOptions').addEventListener('click',event=>{
   $('habitat').classList.remove('eating');
   void $('habitat').offsetWidth;
   $('habitat').classList.add('eating');
+  const pet=$('petSprite');
+  pet.classList.remove('pet-happy');void pet.offsetWidth;pet.classList.add('pet-happy');
+  ['♥','✦','♥','✦','♥'].forEach((symbol,i)=>{
+    setTimeout(()=>{
+      const particle=document.createElement('span');
+      particle.className='feed-particle';
+      particle.textContent=symbol;
+      particle.style.left=(38+i*6)+'%';
+      particle.style.bottom='30%';
+      $('habitat').appendChild(particle);
+      setTimeout(()=>particle.remove(),950);
+    },120+i*90);
+  });
   $('speech').textContent='냠냠! 맛있게 먹을게!';
   toast(`${stat} +${gained.toFixed(2)}`);
   if(state.meals.every(Boolean)&&!state.mealReward){
@@ -466,6 +509,10 @@ document.querySelectorAll('[data-chat]').forEach(button=>button.onclick=()=>{
   }
   save();
   $('speech').textContent=dialogue;
+  const pet=$('petSprite');
+  pet.classList.remove('pet-happy','pet-sad');void pet.offsetWidth;
+  pet.classList.add(button.dataset.chat==='rest'?'pet-sad':'pet-happy');
+  setTimeout(()=>pet.classList.remove('pet-happy','pet-sad'),1500);
 });
 const activePlay=()=>tapPhase!=='idle'||puzzleActive||ladderRunning;
 function leaveGame(destination){
@@ -504,6 +551,8 @@ $('tapStart').onclick=startTap;
 $('tapButton').addEventListener('click',()=>{
   if(tapPhase!=='running'||tapUntil<=Date.now())return;
   $('tapButton').classList.remove('tap-impact');void $('tapButton').offsetWidth;$('tapButton').classList.add('tap-impact');
+  const count=$('tapCount');
+  count.classList.remove('tap-pop');void count.offsetWidth;count.classList.add('tap-pop');
 });
 
 puzzleLevels.splice(3);
@@ -551,7 +600,12 @@ window.moveBlock=function(id,direction){
   if(!block)return;
   const row=block.r+(block.dir==='v'?direction:0),column=block.c+(block.dir==='h'?direction:0);
   if(block.target&&column+block.len>6){puzzleWin();return}
-  if(row<0||column<0||row+(block.dir==='v'?block.len:1)>6||column+(block.dir==='h'?block.len:1)>6)return;
+  if(row<0||column<0||row+(block.dir==='v'?block.len:1)>6||column+(block.dir==='h'?block.len:1)>6){
+    const element=$('puzzleBoard').querySelector('.block.target');
+    if(element){element.classList.add('block-hit');setTimeout(()=>element.classList.remove('block-hit'),220)}
+    toast('이쪽으로는 더 움직일 수 없어요.');
+    return;
+  }
   for(let part=0;part<block.len;part++){
     const r=row+(block.dir==='v'?part:0),c=column+(block.dir==='h'?part:0);
     if(blocks.some(other=>other.id!==id&&Array.from({length:other.len},(_,i)=>[other.r+(other.dir==='v'?i:0),other.c+(other.dir==='h'?i:0)]).some(([or,oc])=>or===r&&oc===c)))return;
