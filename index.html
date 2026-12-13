@@ -124,13 +124,18 @@ body,button{font-family:"Arial Rounded MT Bold","Trebuchet MS","Malgun Gothic",s
 .result-overlay .result-sheet{display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:center;gap:8px 14px;width:min(94vw,520px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:18px;background:linear-gradient(145deg,#f9fdff,#dceeff);border:4px solid #fff;border-radius:26px;box-shadow:0 14px 0 #063d83,0 28px 50px #001d4777}
 .result-overlay.success .result-sheet{background:linear-gradient(145deg,#fffef1,#dff7c8)}
 .result-overlay.failure .result-sheet{background:linear-gradient(145deg,#f8fbff,#e5eaf4)}
-.result-pet-wrap{grid-row:1/4;width:100%;height:min(42vh,250px);margin:0;position:relative;display:grid;place-items:center}
+.result-pet-wrap{grid-row:1;width:100%;height:min(42vh,250px);margin:0;position:relative;display:grid;place-items:center}
 .result-pet{width:100%;height:100%;object-fit:contain}
-.result-pet-wrap .result-title{position:absolute!important;z-index:4!important;left:0!important;right:0!important;bottom:-2px!important;top:auto!important;font-size:clamp(28px,8vw,44px)!important;line-height:1;color:#0758ad;text-align:center;-webkit-text-stroke:0;text-shadow:0 3px 0 #fff,0 5px 12px #0758ad33}
-.success .result-pet-wrap .result-title{color:#d17a00}
-.failure .result-pet-wrap .result-title{color:#65758a}
-.result-copy{grid-column:2;grid-row:1;margin:0!important;color:#063d83;font-size:clamp(13px,3.5vw,16px);font-weight:900;line-height:1.45;text-align:left;text-shadow:none!important}
-.result-stat{grid-column:2;grid-row:2/4;min-height:54px;margin:0!important;padding:12px 10px;display:grid;align-items:center;border-radius:16px;background:#fff;border:2px solid #ffda35;color:#063d83;font-size:clamp(14px,4vw,18px);font-weight:1000;text-align:center;box-shadow:0 4px 0 #0a5794}
+.result-accessory{position:absolute;z-index:5;pointer-events:none}
+.result-accessory.headband{left:28%;top:24%;width:44%;height:9%;border:5px solid #9c121a;border-left-color:#e62933;border-right-color:#e62933;border-radius:48%;transform:rotate(-11deg);background:linear-gradient(#ff5353,#c91e2a);box-shadow:0 3px 0 #67121a}
+.result-accessory.glasses{left:27%;top:35%;width:46%;height:14%;border:4px solid #152238;border-radius:12px;background:linear-gradient(90deg,#d9f4ff55 46%,transparent 46% 54%,#d9f4ff55 54%);box-shadow:inset 0 0 0 2px #fff9}
+.result-info{grid-column:2;grid-row:1;min-width:0;align-self:center;display:flex;flex-direction:column;gap:8px}
+.result-pet-wrap .result-title{display:none}
+.result-info .result-title{position:static!important;font-size:clamp(28px,8vw,44px)!important;line-height:1;color:#0758ad;text-align:left;margin:0!important;-webkit-text-stroke:0;text-shadow:0 3px 0 #fff,0 5px 12px #0758ad33}
+.success .result-info .result-title{color:#d17a00}
+.failure .result-info .result-title{color:#65758a}
+.result-info .result-copy{grid-column:auto;grid-row:auto;margin:0!important;color:#063d83;font-size:clamp(13px,3.5vw,16px);font-weight:900;line-height:1.45;text-align:left;text-shadow:none!important}
+.result-info .result-stat{grid-column:auto;grid-row:auto;min-height:54px;margin:0!important;padding:12px 10px;display:grid;align-items:center;border-radius:16px;background:#fff;border:2px solid #ffda35;color:#063d83;font-size:clamp(14px,4vw,18px);font-weight:1000;text-align:center;box-shadow:0 4px 0 #0a5794}
 .failure .result-stat{border-color:#b8c7d7}
 .result-ok{grid-column:1/3;grid-row:4;width:100%;min-height:48px;margin-top:4px;border:3px solid #fff;border-radius:16px;background:#0758ad!important;box-shadow:0 6px 0 #043d84;color:#fff;font-size:16px}
 .success .result-sheet:before{content:"✦  ★  ✦";position:absolute;left:12%;right:12%;top:-12px;text-align:center;color:#ffda35;font-size:24px;letter-spacing:12px;animation:resultSpark 1.1s ease-in-out infinite alternate}
@@ -217,7 +222,7 @@ body,button{font-family:"Arial Rounded MT Bold","Trebuchet MS","Malgun Gothic",s
 <div class="overlay" id="statsModal"><div class="sheet"><div class="sheet-head"><span>삐이의 능력치</span><button class="close" data-close="statsModal">×</button></div><div class="stat-grid" id="statGrid"></div><div class="evo"><div class="evo-head"><span id="evoTitle">다음 진화까지</span><span id="evoCount">0.00 / 10</span></div><div class="track"><div class="fill" id="evoFill" style="width:0%"></div></div><small id="evoHint">능력치 총합 10이 되면 다음 단계로 진화합니다.</small></div><button class="primary-btn dex-open" id="dexOpen">진화 도감 확인</button></div></div><div class="overlay" id="dexModal"><div class="sheet dex-sheet"><div class="sheet-head"><span>삐이 진화 도감</span><button class="close" data-close="dexModal">×</button></div><p class="dex-intro">알에서 시작해 어떤 모습으로 진화했는지 확인해 보세요. 아직 만나지 못한 모습은 물음표로 표시됩니다.</p><div id="dexTree" class="dex-tree"></div><div class="dex-legend">발견한 캐릭터 · 미발견 캐릭터</div></div></div>
 <div class="overlay" id="mealModal"><div class="sheet"><div class="sheet-head"><span>삐이 먹이주기</span><button class="close" data-close="mealModal">×</button></div><div class="meal-options" id="mealOptions"></div><div class="note">먹이를 주는 데에는 에너지가 들지 않습니다.</div></div></div>
 <div class="overlay" id="energyModal"><div class="sheet"><div class="sheet-head"><span>오늘의 에너지 안내</span><button class="close" data-close="energyModal">×</button></div><div class="energy-info-list"><p><b>1.</b><span>먹이를 주는 건 에너지가 소비되지 않아요.</span></p><p><b>2.</b><span>GAME은 1회당 에너지 1이 소비되며, 같은 게임은 하루 세 번까지 가능해요.</span></p><p><b>3.</b><span>ACTIVITY는 에너지 소비 없이 각각 하루 한 번 참여할 수 있어요.</span></p><p><b>4.</b><span>BATTLE은 에너지 소비 없이 하루 다섯 번까지 참여할 수 있어요.</span></p><button class="energy-ad-reward" id="energyAdReward" type="button"><span>5. 광고를 눌러 에너지 1 얻기</span><b class="energy-ad-count" id="energyAdCount">(0/3)</b></button></div></div></div>
-<div class="overlay result-overlay" id="resultModal"><div class="sheet result-sheet"><div class="result-pet-wrap"><img class="result-pet" id="resultPet" src="assets/red-b.png" alt="삐이"><h2 class="result-title" id="resultTitle"></h2></div><p class="result-copy" id="resultCopy"></p><div class="result-stat" id="resultStat"></div><button class="primary-btn result-ok" id="resultOk">확인</button></div></div>
+<div class="overlay result-overlay" id="resultModal"><div class="sheet result-sheet"><div class="result-pet-wrap"><img class="result-pet" id="resultPet" src="assets/red-b.png" alt="삐이"><span class="result-accessory" aria-hidden="true"></span></div><div class="result-info"><h2 class="result-title" id="resultTitle"></h2><p class="result-copy" id="resultCopy"></p><div class="result-stat" id="resultStat"></div></div><button class="primary-btn result-ok" id="resultOk">확인</button></div></div>
 <div class="overlay" id="roomModal" hidden><div class="sheet"><div class="sheet-head"><span>방 꾸미기 기능은 제거되었습니다.</span><button class="close" data-close="roomModal">×</button></div><div id="roomSelected"></div><button class="primary-btn" id="roomSave">확인</button></div></div>
 <div class="overlay" id="cameraModal"><div class="sheet camera-sheet"><div class="sheet-head"><span id="cameraTitle">📷 사진 촬영</span><button class="close" id="cameraClose" aria-label="닫기">×</button></div><img class="camera-target" id="cameraTarget" src="assets/frying-pan.svg" alt="오늘의 사물 프라이팬" hidden><video class="camera-view" id="cameraVideo" autoplay playsinline muted></video><img class="camera-view camera-preview" id="cameraPreview" alt="촬영한 사진 미리보기" hidden><canvas id="cameraCanvas" hidden></canvas><p class="camera-note" id="cameraStatus">카메라를 연결하고 있습니다.</p><p class="camera-note">앨범에는 접근하지 않습니다. 직접 촬영한 사진만 AI 판정 요청에 전송됩니다.</p><div class="camera-actions"><button class="primary-btn" id="cameraCapture">사진 찍기</button><button class="secondary-btn" id="cameraRetake" hidden>다시 찍기</button><button class="primary-btn" id="cameraSubmit" hidden>AI 판정 제출</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -232,7 +237,7 @@ function updateButtons(){document.querySelectorAll('button[data-real]').forEach(
 function open(id){$(id).classList.add('show')}function close(id){$(id).classList.remove('show')}$('statsOpen').onclick=()=>open('statsModal');$('dexOpen').onclick=()=>{renderDex();open('dexModal')};$('feedOpen').onclick=()=>{renderMeals();open('mealModal')};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));$('mealOptions').addEventListener('click',e=>{const b=e.target.closest('[data-feed]');if(!b)return;const i=+b.dataset.feed;if(currentMeal()!==i||state.meals[i])return;state.meals[i]=true;$('habitat').classList.remove('eating');$('worm').style.display='block';void $('habitat').offsetWidth;$('habitat').classList.add('eating');$('speech').textContent='우와! 지렁이다! 냠냠 맛있어~';$('speech').style.opacity='1';toast('지렁이를 바닥에 떨어뜨렸어요! 삐이가 먹으러 가요.');setTimeout(()=>{$('worm').style.display='none';$('speech').textContent='냠냠! 맛있게 먹었어!'},1850);if(state.meals.every(Boolean)&&!state.mealReward){const gained=addStat('힘',.02);state.mealReward=true;setTimeout(()=>toast(gained?'하루 식사 완료! 힘 +'+gained.toFixed(2):'하루 식사 완료!'),1900)}save();renderMeals();setTimeout(()=>$('habitat').classList.remove('eating'),2400)});
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+b.dataset.view))});document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{if(b.dataset.gameback!==undefined)return;document.getElementById('gameList').style.display='none';document.querySelectorAll('.game-screen').forEach(x=>x.classList.toggle('active',x.id==='game-'+b.dataset.game));if(b.dataset.game==='luck')setTimeout(setupRoulette,40)});document.querySelectorAll('[data-gameback]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.game-screen').forEach(x=>x.classList.remove('active'));document.getElementById('gameList').style.display='flex'});
 // Tap game
-let tapCount=0,tapUntil=0,tapInterval;function finishTap(){clearInterval(tapInterval);$('tapButton').disabled=true;$('tapButton').textContent='완료!';if(tapCount>=150){const g=addStat('힘',.05);toast(g?'성공! 힘 +'+g.toFixed(2):'성공! 힘은 최대치예요.')}else toast(tapCount+'회 터치! 150회에 도전해봐요.');save()}$('tapStart').onclick=()=>{if(!spend('힘'))return;tapCount=0;tapUntil=Date.now()+20000;$('tapCount').textContent='0';$('tapButton').disabled=false;$('tapButton').textContent='여기를 빠르게 터치!';$('tapStart').disabled=true;save();tapInterval=setInterval(()=>{const left=Math.max(0,tapUntil-Date.now());$('tapTime').textContent=(left/1000).toFixed(1);if(!left){$('tapStart').disabled=false;finishTap()}},80)};$('tapButton').addEventListener('pointerdown',e=>{if(tapUntil>Date.now()){tapCount++;$('tapCount').textContent=tapCount}});
+let tapCount=0,tapUntil=0,tapInterval;
 // Rush Hour-style medium/upper-medium puzzle set (original layouts, mobile drag + buttons)
 const puzzleLevels=[
 [{id:'X',r:2,c:0,len:2,dir:'h',target:true},{id:'A',r:4,c:2,len:2,dir:'v'},{id:'B',r:0,c:0,len:2,dir:'h'},{id:'C',r:0,c:5,len:2,dir:'v'},{id:'D',r:1,c:3,len:3,dir:'v'},{id:'E',r:1,c:2,len:2,dir:'v'},{id:'F',r:5,c:3,len:2,dir:'h'},{id:'G',r:0,c:4,len:3,dir:'v'},{id:'H',r:3,c:0,len:2,dir:'h'},{id:'I',r:0,c:2,len:2,dir:'h'},{id:'J',r:4,c:3,len:2,dir:'h'},{id:'K',r:1,c:0,len:2,dir:'h'}],
@@ -271,7 +276,7 @@ const themeClasses=['theme-grass','theme-apt','theme-boxing','theme-basement'];f
 $('roomOpen').onclick=()=>{document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===room.theme));document.querySelectorAll('[data-decor]').forEach(b=>b.classList.toggle('selected',room.items.includes(b.dataset.decor)));$('roomSelected').textContent=room.items.length?room.items.join(' '):'선택한 아이템이 없습니다.';open('roomModal')};document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{room.theme=b.dataset.theme;document.querySelectorAll('[data-theme]').forEach(x=>x.classList.toggle('selected',x===b))});document.querySelectorAll('[data-decor]').forEach(b=>b.onclick=()=>{const v=b.dataset.decor;room.items=room.items.includes(v)?room.items.filter(x=>x!==v):[...room.items,v].slice(0,6);b.classList.toggle('selected',room.items.includes(v));$('roomSelected').textContent=room.items.join(' ')||'선택한 아이템이 없습니다.'});$('roomSave').onclick=()=>{localStorage.setItem('little-evolution-room-v9',JSON.stringify(room));applyRoom();close('roomModal');toast('삐이의 방을 꾸몄어요!')};
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{const lines={play:['우와! 같이 놀자!','통통! 신난다!'],praise:['헤헤, 나 잘했지?','칭찬 들으니까 힘이 나!'],talk:['오늘은 어떤 하루였어?','나는 여기서 꽃 구경했어!'],rest:['응! 잠깐 쉬었다가 놀자~','포근포근 졸려…']};$('speech').textContent=lines[b.dataset.chat][Math.floor(Math.random()*2)];$('petSprite').style.animation='none';void $('petSprite').offsetWidth;$('petSprite').style.animation='hop .45s ease-in-out 3';toast('삐이가 반응했어요!')});
 const ranks=Array.from({length:20},(_,i)=>({name:['노란삐약이','구름이','삐약몬','초코','햇살이','별이','콩이','보리','몽실이','레몬','복숭이','단추','솜이','토리','구구','망고','두부','모찌','밤이','초롱이'][i],level:32-i,emoji:'삐'}));$('rankList').innerHTML=ranks.map((r,i)=>`<div class="rank-card"><span class="rank-no">${i+1}</span><span class="rank-avatar">${r.emoji}</span><span class="rank-name">${r.name}</span><span class="rank-score">LEVEL ${r.level}</span></div>`).join('');$('myRank').textContent='#21';document.querySelector('.my-rank small').textContent='삐이 · LEVEL '+Math.min(10,Math.floor(Object.values(state.stats).reduce((a,b)=>a+b,0)/10)+1);applyRoom();
-render();setInterval(()=>{if(!document.querySelector('.overlay.show')){ $('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();updateButtons();}},30000);if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js?v=18',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+render();setInterval(()=>{if(!document.querySelector('.overlay.show')){ $('speech').textContent=speechLine();$('mealStatus').textContent=nextMealText();updateButtons();}},30000);if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js?v=19',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 </script><script>
 state.chatCount=Number(state.chatCount)||0;
 state.talkReward=Boolean(state.talkReward);
@@ -387,6 +392,12 @@ function showResult(title,copy,variant,statText,destination,failed){
   const image=$('resultPet');
   image.src='assets/red-b.png';
   image.style.filter=failed?'grayscale(.35) brightness(.9) drop-shadow(0 8px 0 #04387666)':'drop-shadow(0 8px 0 #04387666)';
+  const wrap=$('resultModal').querySelector('.result-pet-wrap');
+  wrap.classList.remove('variant-headband','variant-glasses','variant-normal');
+  wrap.classList.add('variant-'+(failed?'normal':variant||'normal'));
+  const accessory=$('resultModal').querySelector('.result-accessory');
+  accessory.className='result-accessory '+(!failed&&variant==='headband'?'headband':!failed&&variant==='glasses'?'glasses':'');
+  accessory.hidden=failed||!variant||variant==='normal';
   $('resultTitle').textContent=title;
   $('resultCopy').textContent=copy;
   $('resultStat').textContent=statText||'';
@@ -406,7 +417,7 @@ function finishForGame(game,success,destination,statName,growth,copy){
   if(game==='luck'){ladderRunning=false;if(ladderFrame)clearTimeout(ladderFrame);$('raceStart').setAttribute('aria-disabled','true')}
   save();
   const outcome=success?'성공!':game==='luck'?'꽝!':'실패!';
-  const detail=success?copy:(game==='luck'?'아쉽지만 꽝이에요. 능력치는 성장하지 않았어요.':'능력치 성장 실패');
+  const detail=success?copy:(game==='luck'?'아쉽지만 꽝이에요. 능력치는 성장하지 않았어요.':(copy||'능력치 성장 실패'));
   showResult(outcome,detail,game==='tap'?'headband':game==='puzzle'?'glasses':'normal',success&&statName?statSummary(statName,before,Number(state.stats[statName]),gained):'',destination,!success);
 }
 function returnTo(destination){
@@ -550,6 +561,8 @@ function finishTapGame(){
 $('tapStart').onclick=startTap;
 $('tapButton').addEventListener('click',()=>{
   if(tapPhase!=='running'||tapUntil<=Date.now())return;
+  tapCount++;
+  $('tapCount').textContent=tapCount;
   $('tapButton').classList.remove('tap-impact');void $('tapButton').offsetWidth;$('tapButton').classList.add('tap-impact');
   const count=$('tapCount');
   count.classList.remove('tap-pop');void count.offsetWidth;count.classList.add('tap-pop');
