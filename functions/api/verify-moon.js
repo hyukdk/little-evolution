@@ -75,7 +75,7 @@ export async function onRequestPost({ request, env }) {
               {
                 text: "실제 밤하늘 사진 속 달을 판정하세요. 둥근 흰 물체만으로 성공 처리하지 마세요. 실제 달이 식별되고 구름 또는 건물에 심하게 가려지지 않았으며 둥근 보름달 형태에 가까울 때 moonDetected=true와 fullMoonCandidate=true로 판단하세요. 화면·사진·그림 속 달은 false입니다. 한국어 reason과 JSON만 반환하세요.",
               },
-              { inline_data: { mime_type: mimeType, data: image } },
+              { inlineData: { mimeType, data: image } },
             ],
           }],
           generationConfig: {
@@ -108,7 +108,16 @@ export async function onRequestPost({ request, env }) {
   let result;
   try {
     const response = await upstream.json();
-    const text = response.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("");
+    const candidate = response.candidates?.[0];
+    if (!candidate?.content?.parts?.length) {
+      throw new Error("Gemini 응답에 candidates[0].content.parts가 없습니다.");
+    }
+    const text = candidate.content.parts
+      .map(part => typeof part.text === "string" ? part.text : "")
+      .join("");
+    if (!text.trim()) {
+      throw new Error("Gemini 응답에 텍스트가 없습니다.");
+    }
     result = JSON.parse(text);
   } catch {
     return jsonResponse({ success: false, error: "AI 판정 결과를 읽을 수 없습니다." }, 502);
@@ -118,6 +127,7 @@ export async function onRequestPost({ request, env }) {
     typeof result.moonDetected !== "boolean" ||
     typeof result.fullMoonCandidate !== "boolean" ||
     typeof result.confidence !== "number" ||
+    !Number.isFinite(result.confidence) ||
     typeof result.reason !== "string"
   ) {
     return jsonResponse({ success: false, error: "AI 판정 결과 형식이 올바르지 않습니다." }, 502);

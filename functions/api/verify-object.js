@@ -55,7 +55,7 @@ export async function onRequestPost({ request, env }) {
               {
                 text: `실제 사진 속 사물을 판정하세요. 목표 사물은 "${targetObject}"입니다. 텍스트만 보이는 경우, 그림이나 화면 속 사물인 경우, 흐릿하거나 대상을 식별할 수 없는 경우 accepted=false로 판단하세요. 사진에 사물이 여러 개 있어도 목표 사물이 명확하면 accepted=true입니다. 실제 물리적 사물과 의미적으로 일치해야 합니다. 정답을 추측하지 말고 한국어 reason을 JSON으로만 반환하세요.`,
               },
-              { inline_data: { mime_type: mimeType, data: image } },
+              { inlineData: { mimeType, data: image } },
             ],
           }],
           generationConfig: {
@@ -88,7 +88,16 @@ export async function onRequestPost({ request, env }) {
   let result;
   try {
     const response = await upstream.json();
-    const text = response.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("");
+    const candidate = response.candidates?.[0];
+    if (!candidate?.content?.parts?.length) {
+      throw new Error("Gemini 응답에 candidates[0].content.parts가 없습니다.");
+    }
+    const text = candidate.content.parts
+      .map(part => typeof part.text === "string" ? part.text : "")
+      .join("");
+    if (!text.trim()) {
+      throw new Error("Gemini 응답에 텍스트가 없습니다.");
+    }
     result = JSON.parse(text);
   } catch {
     return jsonResponse({ success: false, error: "AI 판정 결과를 읽을 수 없습니다." }, 502);
@@ -98,6 +107,7 @@ export async function onRequestPost({ request, env }) {
     typeof result.accepted !== "boolean" ||
     typeof result.detectedObject !== "string" ||
     typeof result.confidence !== "number" ||
+    !Number.isFinite(result.confidence) ||
     typeof result.reason !== "string"
   ) {
     return jsonResponse({ success: false, error: "AI 판정 결과 형식이 올바르지 않습니다." }, 502);
