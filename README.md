@@ -41,3 +41,15 @@
 
 ## 저장 데이터 관련
 게임 진행은 브라우저의 localStorage에 저장됩니다. 이 버전은 날짜가 바뀌어도 누적 능력치를 보존하고 일일 항목만 초기화합니다. localStorage는 같은 기기·브라우저·사이트 주소별로 분리됩니다. `file://`로 연 HTML과 `http://localhost` Live Server, Cloudflare Pages 주소는 서로 다른 저장 공간을 사용합니다.
+
+## vNext AI 및 캐릭터 설정
+- 사물 판정 엔드포인트: `POST /api/verify-object`
+- 보름달 판정 엔드포인트: `POST /api/verify-moon`
+- 기본 Vision 모델: `gemini-2.0-flash`
+- Cloudflare Pages 환경변수: `GEMINI_API_KEY`
+- 선택 환경변수: `GEMINI_MODEL`
+- 선택 KV 바인딩: `MISSION_KV`
+- 천문 계산: 서버에서 촬영일의 달 연령과 보름달 근접도를 간단한 synodic month 계산으로 확인합니다. 현재는 외부 천문 API 키가 필요 없는 계산 방식이며, 외부 관측소 데이터가 필요한 지역별 정확 관측 판정은 아직 구현 범위 밖입니다.
+- 안경 캐릭터: `assets/glass_B.png`
+- 행복 캐릭터는 현재 `assets/happy_B.png`가 없으므로 결과 화면에서는 기본 빨간 머리띠 삐이로 폴백합니다. 파일을 추가하면 `characterAssets.happy`의 경로를 해당 파일로 변경하면 됩니다.
+- 브라우저 localStorage는 다중 기기 중복 지급을 완전히 막지 못합니다. 서버의 `MISSION_KV` 바인딩을 사용하면 IP·날짜·미션별 중복 성공 요청을 제한할 수 있으며, 실제 사용자별 영구 데이터에는 로그인 및 서버 데이터베이스가 필요합니다.
